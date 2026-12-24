@@ -43,23 +43,23 @@
   <div class="tabs" id="chips"><button class="tab active" data-chip="all">Все</button><button class="tab" data-chip="dip">Снижение floor</button><button class="tab" data-chip="active">Есть продажи</button><button class="tab" data-chip="cheap">Низкий floor</button></div>
 
   <div class="controls">
-    <label>Max floor, TON<input id="budget" type="number" min="0" step="0.1" value="20"></label>
-    <label>Search collection<input id="search" type="search" placeholder="Pepe, Snake, Ramen…"></label>
-    <label>Min sales 24h<input id="minSales" type="number" min="0" step="10" value="0"></label>
-    <label>Language<select id="lang"><option value="ru" selected>Русский</option><option value="en">English</option></select></label>
-    <label>Sort by<select id="sort">
-      <option value="deal">Best deal score</option>
-      <option value="drop24">Biggest 24h drop</option>
-      <option value="drop7">Biggest 7d drop</option>
-      <option value="sales">Most sales 24h</option>
-      <option value="floor">Cheapest floor</option>
+    <label>Макс. floor, TON<input id="budget" type="number" min="0" step="0.1" value="20"></label>
+    <label>Поиск коллекции<input id="search" type="search" placeholder="Pepe, Snake, Ramen…"></label>
+    <label>Мин. продаж 24ч<input id="minSales" type="number" min="0" step="10" value="0"></label>
+    <label>Язык<select id="lang"><option value="ru" selected>Русский</option><option value="en">English</option></select></label>
+    <label>Сортировка<select id="sort">
+      <option value="deal">Сначала Radar Score</option>
+      <option value="drop24">Сильнейшее падение 24ч</option>
+      <option value="drop7">Сильнейшее падение 7д</option>
+      <option value="sales">Больше продаж 24ч</option>
+      <option value="floor">Сначала дешёвые</option>
     </select></label>
   </div>
 
   <div class="tabs">
-    <button class="tab active" data-view="deals">Deals</button>
-    <button class="tab" data-view="watch">Watchlist</button>
-    <button class="tab" data-view="about">About</button>
+    <button class="tab active" data-view="deals">Обзор</button>
+    <button class="tab" data-view="watch">Мой список</button>
+    <button class="tab" data-view="about">О проекте</button>
   </div>
 
   <div class="card"><div class="name">Как читать радар</div><p class="muted">Floor — самая низкая опубликованная цена в снимке. Продажи и объём показывают активность. Radar Score — приоритет изучения, не сигнал покупать. Список сохраняется на этом устройстве.</p></div>
@@ -105,7 +105,7 @@
     const R = 12*clamp((-change7(c)-20)/30,0,1);
     return Math.round(clamp(100*(0.36*D+0.34*L+0.22*E+0.08*C)-R,0,100));
   }
-  function scoreLabel(v){ return v>=75?'High research priority':v>=55?'Worth monitoring':v>=35?'Mixed signals':'Low research priority'; }
+  function scoreLabel(v){ return v>=75?'Высокий приоритет изучения':v>=55?'Стоит следить':v>=35?'Смешанные сигналы':'Низкий приоритет изучения'; }
   function saveWatch(){ try{ localStorage.setItem('giftRadarWatch', JSON.stringify([...state.watch])); }catch(e){ status.textContent='Could not save watchlist on this device.'; } }
   function fmtPct(v){ return `${v > 0 ? '+' : ''}${v.toFixed(1)}%`; }
 
@@ -134,19 +134,19 @@
       const name = nameOf(c);
       const watched = state.watch.has(name); const prev=JSON.parse(localStorage.getItem('gdr_prev_floors')||'{}'); const prevFloor=prev[name]; const delta=prevFloor?((floorTon(c)-prevFloor)/prevFloor*100):null;
       return `<article class="card">
-        <div class="row"><div><div class="name">${esc(name)}</div><div class="muted">Cheapest ask on ${esc(venueOf(c))}</div></div><div class="price">${floorTon(c).toFixed(2)} TON</div></div>
+        <div class="row"><div><div class="name">${esc(name)}</div><div class="muted">Самый низкий ask: ${esc(venueOf(c))}</div></div><div class="price">${floorTon(c).toFixed(2)} TON</div></div>
         <div>
           <span class="badge">${score(c)}/100 ${scoreLabel(score(c))}</span>
           <span class="badge ${change24(c) < 0 ? 'down' : 'up'}">24h ${fmtPct(change24(c))}</span>
           <span class="badge ${change7(c) < 0 ? 'down' : 'up'}">7d ${fmtPct(change7(c))}</span>
-          <span class="badge">${sales24(c)} sales / 24h</span>
-          <span class="badge">${volume24(c).toFixed(1)} TON volume</span>
+          <span class="badge">${sales24(c)} продаж / 24ч</span>
+          <span class="badge">${volume24(c).toFixed(1)} TON объём</span>
           ${floorUsd(c) ? `<span class="badge">$${floorUsd(c).toFixed(2)}</span>` : ''}${delta!==null?`<span class="badge">с прошлого визита ${fmtPct(delta)}</span>`:''}
-          <span class="badge">${change24(c) < -3 ? 'Floor dropping' : sales24(c) > 500 ? 'High liquidity' : floorTon(c) < 10 ? 'Cheap entry' : 'Watch'}</span>
+          <span class="badge">${change24(c) < -3 ? 'Floor снижается' : sales24(c) > 500 ? 'Высокая ликвидность' : floorTon(c) < 10 ? 'Дешёвый вход' : 'Watch'}</span>
         </div>
         <div class="actions">
           <button class="ghost" data-watch="${esc(name)}">${watched ? 'Watching' : 'Watch'}</button>
-          <button class="action" data-share="${esc(name)}">Share deal</button>
+          <button class="action" data-share="${esc(name)}">Поделиться</button>
         </div>
       </article>`;
     }).join('');
@@ -185,7 +185,7 @@
     .then(r => { if (!r.ok) throw new Error('Data request failed'); return r.json(); })
     .then(data => {
       state.collections = data.collections || []; try{ const floors={}; state.collections.forEach(c=>floors[nameOf(c)]=floorTon(c)); const old=localStorage.getItem('gdr_cur_floors'); if(old) localStorage.setItem('gdr_prev_floors',old); localStorage.setItem('gdr_cur_floors',JSON.stringify(floors)); localStorage.setItem('gdr_snapshot_v3', JSON.stringify({savedAt:Date.now(),data}));}catch(e){}
-      status.textContent = `Snapshot: ${state.collections.length} collections${data.as_of ? ', as of ' + data.as_of : ''}. Source: Ygift.`; const dropped=state.collections.filter(c=>change24(c)<0).length; const active=state.collections.filter(c=>sales24(c)>0).length; document.getElementById('stats').innerHTML=`<button class="card" data-stat="dip" style="text-align:left;color:inherit;cursor:pointer"><div class="name">${dropped}</div><div class="muted">floor dropping / 24h</div></button><button class="card" data-stat="active" style="text-align:left;color:inherit;cursor:pointer"><div class="name">${active}</div><div class="muted">with sales / 24h</div></button>`; document.querySelectorAll('[data-stat]').forEach(b=>b.addEventListener('click',()=>{state.chip=b.dataset.stat;document.querySelectorAll('[data-chip]').forEach(x=>x.classList.toggle('active',x.dataset.chip===state.chip));render();}));
+      status.textContent = `Snapshot: ${state.collections.length} collections${data.as_of ? ', as of ' + data.as_of : ''}. Source: Ygift.`; const dropped=state.collections.filter(c=>change24(c)<0).length; const active=state.collections.filter(c=>sales24(c)>0).length; document.getElementById('stats').innerHTML=`<button class="card" data-stat="dip" style="text-align:left;color:inherit;cursor:pointer"><div class="name">${dropped}</div><div class="muted">floor снижается / 24ч</div></button><button class="card" data-stat="active" style="text-align:left;color:inherit;cursor:pointer"><div class="name">${active}</div><div class="muted">с продажами / 24ч</div></button>`; document.querySelectorAll('[data-stat]').forEach(b=>b.addEventListener('click',()=>{state.chip=b.dataset.stat;document.querySelectorAll('[data-chip]').forEach(x=>x.classList.toggle('active',x.dataset.chip===state.chip));render();}));
       render();
     })
     .catch(() => {
