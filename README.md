@@ -41,3 +41,7 @@ Follow the build on X: [@The0Builder](https://x.com/The0Builder)
 ## Latest experiment log
 
 - [Launch day — 2026-12-24](experiments/2026-12-24-launch-day.md)
+
+## Telegram Mini App
+
+Gift Deal Radar ranks Telegram gift collections by floor drops, liquidity and cheap entry price. It runs as a Telegram Mini App page on the project website.
