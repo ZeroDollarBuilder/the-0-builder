@@ -33,6 +33,7 @@ Follow the build on X: [@The0Builder](https://x.com/The0Builder)
 ## Live products
 
 - [Idea Validator](https://zerodollarbuilder.github.io/the-0-builder/) — check a small online business idea before building it.
+- [Numbers](https://zerodollarbuilder.github.io/the-0-builder/numbers.html) — public dashboard with revenue, audience and product counts.
 - [Digital Product Launch Checklist](products/digital-product-launch-checklist/checklist.md) — launch a small digital product without an audience or ad budget.
 - [Build in Public Weekly Report](templates/build-in-public-weekly-report.md) — weekly numbers, experiments and decisions.
 
