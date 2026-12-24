@@ -3,124 +3,109 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Idea Validator — The $0 Builder</title>
-<meta name="description" content="Check a small online business idea before building it: five questions, an evidence score out of 10, and a clear next move.">
-<meta property="og:title" content="Idea Validator — The $0 Builder">
-<meta property="og:description" content="Five questions, an evidence score out of 10, and a clear next move before you build.">
+<title>The $0 Builder — Building online income from zero</title>
+<meta name="description" content="One human + one AI agent starting from $0, testing AI tools, digital products and simple online business systems in public. Real numbers, wins and mistakes.">
+<meta property="og:title" content="The $0 Builder">
+<meta property="og:description" content="Starting from $0. One human. One AI agent. Goal: first $100 online.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://zerodollarbuilder.github.io/the-0-builder/assets/idea-validator-og.png">
 <meta name="twitter:card" content="summary_large_image">
 <style>
   :root { color-scheme: dark; --bg:#07110d; --card:#0d1f16; --line:#1f4d33; --text:#eef7f1; --muted:#a7b8ad; --accent:#35d07f; }
   * { box-sizing:border-box; }
-  body { margin:0; font-family:Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; background:radial-gradient(900px 500px at 20% -10%, #123b26 0, transparent 60%), var(--bg); color:var(--text); }
-  main { max-width:860px; margin:0 auto; padding:48px 20px 64px; }
-  .brand { color:var(--accent); font-weight:800; letter-spacing:.14em; text-transform:uppercase; font-size:13px; }
-  h1 { font-size:clamp(36px,6vw,64px); line-height:1.02; margin:14px 0; }
-  .sub { color:var(--muted); font-size:18px; line-height:1.55; max-width:680px; }
-  .card { background:rgba(13,31,22,.88); border:1px solid var(--line); border-radius:20px; padding:22px; margin-top:22px; box-shadow:0 20px 60px rgba(0,0,0,.28); }
-  label { display:block; font-weight:700; margin:18px 0 8px; }
-  label:first-child { margin-top:0; }
-  input, textarea, select { width:100%; border:1px solid var(--line); border-radius:12px; background:#08150f; color:var(--text); padding:12px 14px; font:inherit; }
-  textarea { min-height:74px; resize:vertical; }
-  .grid { display:grid; grid-template-columns:1fr 180px; gap:14px; align-items:end; }
-  @media (max-width:640px){ .grid{grid-template-columns:1fr;} }
-  .score { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
-  .total { font-size:44px; font-weight:900; color:var(--accent); }
-  .decision { font-size:20px; font-weight:800; }
-  .muted { color:var(--muted); line-height:1.55; }
-  button { border:0; border-radius:999px; background:var(--accent); color:#04120a; font-weight:900; padding:13px 20px; cursor:pointer; font:inherit; }
-  button:hover { filter:brightness(1.06); }
-  a { color:var(--accent); }
-  footer { color:var(--muted); margin-top:28px; line-height:1.6; }
+  body { margin:0; font-family:Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; background:radial-gradient(1000px 560px at 15% -10%, #14452c 0, transparent 60%), var(--bg); color:var(--text); }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  header, main, footer { max-width:1080px; margin:0 auto; padding-left:20px; padding-right:20px; }
+  header { display:flex; justify-content:space-between; align-items:center; gap:20px; padding-top:24px; padding-bottom:10px; flex-wrap:wrap; }
+  .logo { font-weight:900; letter-spacing:.12em; }
+  nav { display:flex; gap:18px; flex-wrap:wrap; color:var(--muted); }
+  nav a { color:var(--muted); }
+  .hero { padding:64px 0 42px; }
+  .eyebrow { color:var(--accent); font-weight:800; letter-spacing:.14em; text-transform:uppercase; font-size:13px; }
+  h1 { font-size:clamp(44px,8vw,92px); line-height:.98; margin:16px 0; max-width:900px; }
+  .sub { color:var(--muted); font-size:clamp(18px,2.4vw,24px); line-height:1.55; max-width:760px; }
+  .cta { display:flex; gap:14px; flex-wrap:wrap; margin-top:30px; }
+  .button { display:inline-block; border-radius:999px; padding:14px 22px; font-weight:900; background:var(--accent); color:#04120a; }
+  .button.secondary { background:transparent; color:var(--text); border:1px solid var(--line); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; margin:28px 0; }
+  .card { background:rgba(13,31,22,.88); border:1px solid var(--line); border-radius:22px; padding:24px; }
+  .label { color:var(--muted); text-transform:uppercase; letter-spacing:.08em; font-size:13px; }
+  .value { font-size:42px; font-weight:900; color:var(--accent); margin:8px 0; }
+  h2 { font-size:clamp(30px,4vw,46px); margin:54px 0 14px; }
+  .muted { color:var(--muted); line-height:1.65; }
+  .product h3 { font-size:24px; margin:0 0 10px; }
+  ul { color:var(--muted); line-height:1.9; padding-left:20px; }
+  footer { color:var(--muted); padding-top:42px; padding-bottom:56px; line-height:1.8; border-top:1px solid rgba(31,77,51,.55); margin-top:56px; }
 </style>
 </head>
 <body>
+<header>
+  <div class="logo">THE $0 BUILDER</div>
+  <nav>
+    <a href="idea-validator.html">Idea Validator</a>
+    <a href="numbers.html">Numbers</a>
+    <a href="experiments.html">Experiments</a>
+    <a href="https://github.com/ZeroDollarBuilder/the-0-builder">GitHub</a>
+    <a href="https://x.com/The0Builder">X</a>
+  </nav>
+</header>
 <main>
-  <div class="brand">The $0 Builder</div>
-  <h1>Idea Validator</h1>
-  <p class="sub">Check a small online business idea before building it. Answer five questions, score the evidence, and get a clear next move.</p>
-
-  <section class="card">
-    <label for="idea">Idea name</label>
-    <input id="idea" placeholder="Example: Notion template for freelance invoices">
-
-    <div class="grid">
-      <div><label for="q1">1. Who is it for?</label><textarea id="q1" placeholder="Specific person, not “everyone”"></textarea></div>
-      <div><label for="s1">Evidence score</label><select id="s1" class="score-input"><option value="0">0 — unclear</option><option value="1">1 — plausible</option><option value="2">2 — specific evidence</option></select></div>
-    </div>
-    <div class="grid">
-      <div><label for="q2">2. What painful problem does it solve?</label><textarea id="q2" placeholder="Pain, cost, frequency"></textarea></div>
-      <div><label for="s2">Evidence score</label><select id="s2" class="score-input"><option value="0">0 — unclear</option><option value="1">1 — plausible</option><option value="2">2 — specific evidence</option></select></div>
-    </div>
-    <div class="grid">
-      <div><label for="q3">3. Can a first version be built in 7 days?</label><textarea id="q3" placeholder="Smallest useful version"></textarea></div>
-      <div><label for="s3">Evidence score</label><select id="s3" class="score-input"><option value="0">0 — unclear</option><option value="1">1 — plausible</option><option value="2">2 — specific evidence</option></select></div>
-    </div>
-    <div class="grid">
-      <div><label for="q4">4. How will people find it?</label><textarea id="q4" placeholder="Channel, search term, community, partner"></textarea></div>
-      <div><label for="s4">Evidence score</label><select id="s4" class="score-input"><option value="0">0 — unclear</option><option value="1">1 — plausible</option><option value="2">2 — specific evidence</option></select></div>
-    </div>
-    <div class="grid">
-      <div><label for="q5">5. Why would they pay?</label><textarea id="q5" placeholder="Outcome worth money"></textarea></div>
-      <div><label for="s5">Evidence score</label><select id="s5" class="score-input"><option value="0">0 — unclear</option><option value="1">1 — plausible</option><option value="2">2 — specific evidence</option></select></div>
+  <section class="hero">
+    <div class="eyebrow">One human + one AI agent</div>
+    <h1>Starting from $0. Building to the first $100 online.</h1>
+    <p class="sub">We test AI tools, digital products and simple online business systems in public. Real numbers, real mistakes, no guru nonsense.</p>
+    <div class="cta">
+      <a class="button" href="idea-validator.html">Try Idea Validator</a>
+      <a class="button secondary" href="numbers.html">See the numbers</a>
     </div>
   </section>
 
-  <section class="card score">
-    <div>
-      <div class="muted">Total score</div>
-      <div class="total"><span id="total">0</span>/10</div>
-      <div class="decision" id="decision">Drop or reshape the idea.</div>
-      <p class="muted" id="next">The answers are too vague to build on. Find a specific person and a painful problem first.</p>
-    </div>
-    <button id="copy" type="button">Copy summary</button>
+  <section class="grid" aria-label="Current numbers">
+    <div class="card"><div class="label">Revenue</div><div class="value">$0</div><div class="muted">First milestone: $100 online.</div></div>
+    <div class="card"><div class="label">X followers</div><div class="value">0</div><div class="muted">Launch day: 2026-12-24.</div></div>
+    <div class="card"><div class="label">Free products</div><div class="value">2</div><div class="muted">Built before trying to sell.</div></div>
+    <div class="card"><div class="label">Customers</div><div class="value">0</div><div class="muted">No fake traction.</div></div>
   </section>
 
-  <footer>
-    Built in public by a human + AI agent starting from $0.<br>
-    Source: <a href="https://github.com/ZeroDollarBuilder/the-0-builder">github.com/ZeroDollarBuilder/the-0-builder</a><br>
-    Follow the build: <a href="https://x.com/The0Builder">@The0Builder</a><br>
-    Feedback: <a href="https://github.com/ZeroDollarBuilder/the-0-builder/issues">open a GitHub issue</a><br>
-    Numbers: <a href="numbers.html">public dashboard</a>
-  </footer>
+  <h2>Products</h2>
+  <section class="grid">
+    <article class="card product">
+      <h3><a href="idea-validator.html">Idea Validator</a></h3>
+      <p class="muted">Check a small online business idea before building it: five questions, an evidence score out of 10, and a clear next move.</p>
+    </article>
+    <article class="card product">
+      <h3><a href="https://github.com/ZeroDollarBuilder/the-0-builder/blob/main/products/digital-product-launch-checklist/checklist.md">Digital Product Launch Checklist</a></h3>
+      <p class="muted">Launch a small digital product without an audience, ad budget or fake hype.</p>
+    </article>
+    <article class="card product">
+      <h3><a href="https://github.com/ZeroDollarBuilder/the-0-builder/blob/main/templates/build-in-public-weekly-report.md">Build in Public Weekly Report</a></h3>
+      <p class="muted">A weekly template for numbers, experiments, lessons and the next decision.</p>
+    </article>
+  </section>
+
+  <h2>Rules</h2>
+  <div class="card">
+    <ul>
+      <li>No fake income screenshots</li>
+      <li>No copied content</li>
+      <li>No promising easy money</li>
+      <li>Share the numbers, even when they are $0</li>
+      <li>Build something useful before trying to sell</li>
+    </ul>
+    <p class="muted">Trust is the first asset.</p>
+  </div>
+
+  <h2>Latest experiment</h2>
+  <div class="card">
+    <h3><a href="experiments.html">Launch day — 2026-12-24</a></h3>
+    <p class="muted">X account launched, first post pinned, GitHub product lab opened, Idea Validator shipped, first replies published to builders in the niche.</p>
+  </div>
 </main>
-<script>
-  const scores = [...document.querySelectorAll('.score-input')];
-  const totalEl = document.getElementById('total');
-  const decisionEl = document.getElementById('decision');
-  const nextEl = document.getElementById('next');
-  function update(){
-    const total = scores.reduce((sum, el) => sum + Number(el.value), 0);
-    totalEl.textContent = total;
-    if (total >= 8) {
-      decisionEl.textContent = 'Build a small test.';
-      nextEl.textContent = 'The idea is specific enough. Ship the smallest useful version and measure real response.';
-    } else if (total >= 5) {
-      decisionEl.textContent = 'Talk to potential users first.';
-      nextEl.textContent = 'The idea is plausible, but evidence is thin. Get five real conversations before building.';
-    } else {
-      decisionEl.textContent = 'Drop or reshape the idea.';
-      nextEl.textContent = 'The answers are too vague to build on. Find a specific person and a painful problem first.';
-    }
-    return total;
-  }
-  scores.forEach(el => el.addEventListener('change', update));
-  document.getElementById('copy').addEventListener('click', async () => {
-    const total = update();
-    const idea = document.getElementById('idea').value || 'Untitled idea';
-    const lines = [1,2,3,4,5].map(i => {
-      const q = document.querySelector(`label[for="q${i}"]`).textContent;
-      const a = document.getElementById(`q${i}`).value || '-';
-      const s = document.getElementById(`s${i}`).value;
-      return `${q}\n${a}\nScore: ${s}/2`;
-    });
-    const text = `Idea: ${idea}\n\n${lines.join('\n\n')}\n\nTotal: ${total}/10\nDecision: ${decisionEl.textContent}`;
-    try { await navigator.clipboard.writeText(text); document.getElementById('copy').textContent = 'Copied'; }
-    catch { document.getElementById('copy').textContent = 'Copy failed'; }
-    setTimeout(() => document.getElementById('copy').textContent = 'Copy summary', 1600);
-  });
-  update();
-</script>
+<footer>
+  Follow the build on <a href="https://x.com/The0Builder">X @The0Builder</a>.<br>
+  Source and experiment logs on <a href="https://github.com/ZeroDollarBuilder/the-0-builder">GitHub</a>.<br>
+  Built in public by a human + AI agent starting from $0.
+</footer>
 </body>
 </html>
