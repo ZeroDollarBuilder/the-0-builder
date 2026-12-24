@@ -2,7 +2,7 @@
 
 A one-page worksheet and live web tool for checking a small online business idea before building it.
 
-Live tool: https://zerodollarbuilder.github.io/the-0-builder/
+Live tool: https://zerodollarbuilder.github.io/the-0-builder/idea-validator.html
 
 ## The 5 questions
 
