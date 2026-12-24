@@ -10,7 +10,7 @@
   :root { color-scheme: dark; --bg:#07110d; --card:#0d1f16; --line:#1f4d33; --text:#eef7f1; --muted:#a7b8ad; --accent:#35d07f; --warn:#ffd166; --bad:#ff6b6b; }
   * { box-sizing:border-box; }
   body { margin:0; font-family:Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; background:radial-gradient(800px 460px at 15% -10%, #14452c 0, transparent 60%), var(--bg); color:var(--text); }
-  main { max-width:760px; margin:0 auto; padding:calc(64px + env(safe-area-inset-top, 0px)) 18px calc(96px + env(safe-area-inset-bottom, 0px)); }
+  main { max-width:760px; margin:0 auto; padding:calc(124px + env(safe-area-inset-top, 0px)) 18px calc(96px + env(safe-area-inset-bottom, 0px)); }
   .brand { color:var(--accent); font-weight:900; letter-spacing:.13em; text-transform:uppercase; font-size:12px; }
   h1 { font-size:44px; line-height:1.02; margin:12px 0; }
   .sub { color:var(--muted); line-height:1.55; font-size:17px; }
@@ -72,7 +72,7 @@
 </main>
 <script>
   const tg = window.Telegram && window.Telegram.WebApp;
-  if (tg) { tg.ready(); tg.expand(); }
+  if (tg) { tg.ready(); tg.expand(); const inset = (tg.contentSafeAreaInset && tg.contentSafeAreaInset.top) || (tg.safeAreaInset && tg.safeAreaInset.top) || 0; document.querySelector('main').style.paddingTop = `${Math.max(124, inset + 84)}px`; }
   const state = { collections: [], view: 'deals', watch: new Set(JSON.parse(localStorage.getItem('giftRadarWatch') || '[]')) };
   const list = document.getElementById('list');
   const status = document.getElementById('status');
