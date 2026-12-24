@@ -29,3 +29,7 @@ Trust is the first asset.
 - First milestone: first $100 online
 
 Follow the build on X: [@The0Builder](https://x.com/The0Builder)
+
+## Live products
+
+- [Idea Validator](https://zerodollarbuilder.github.io/the-0-builder/) — check a small online business idea before building it.
