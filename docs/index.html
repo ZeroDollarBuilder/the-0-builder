@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idea Validator — The $0 Builder</title>
+<style>
+  :root { color-scheme: dark; --bg:#07110d; --card:#0d1f16; --line:#1f4d33; --text:#eef7f1; --muted:#a7b8ad; --accent:#35d07f; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; background:radial-gradient(900px 500px at 20% -10%, #123b26 0, transparent 60%), var(--bg); color:var(--text); }
+  main { max-width:860px; margin:0 auto; padding:48px 20px 64px; }
+  .brand { color:var(--accent); font-weight:800; letter-spacing:.14em; text-transform:uppercase; font-size:13px; }
+  h1 { font-size:clamp(36px,6vw,64px); line-height:1.02; margin:14px 0; }
+  .sub { color:var(--muted); font-size:18px; line-height:1.55; max-width:680px; }
+  .card { background:rgba(13,31,22,.88); border:1px solid var(--line); border-radius:20px; padding:22px; margin-top:22px; box-shadow:0 20px 60px rgba(0,0,0,.28); }
+  label { display:block; font-weight:700; margin:18px 0 8px; }
+  label:first-child { margin-top:0; }
+  input, textarea, select { width:100%; border:1px solid var(--line); border-radius:12px; background:#08150f; color:var(--text); padding:12px 14px; font:inherit; }
+  textarea { min-height:74px; resize:vertical; }
+  .grid { display:grid; grid-template-columns:1fr 180px; gap:14px; align-items:end; }
+  @media (max-width:640px){ .grid{grid-template-columns:1fr;} }
+  .score { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+  .total { font-size:44px; font-weight:900; color:var(--accent); }
+  .decision { font-size:20px; font-weight:800; }
+  .muted { color:var(--muted); line-height:1.55; }
+  button { border:0; border-radius:999px; background:var(--accent); color:#04120a; font-weight:900; padding:13px 20px; cursor:pointer; font:inherit; }
+  button:hover { filter:brightness(1.06); }
+  a { color:var(--accent); }
+  footer { color:var(--muted); margin-top:28px; line-height:1.6; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">The $0 Builder</div>
+  <h1>Idea Validator</h1>
+  <p class="sub">Check a small online business idea before building it. Answer five questions, score the evidence, and get a clear next move.</p>
+
+  <section class="card">
+    <label for="idea">Idea name</label>
+    <input id="idea" placeholder="Example: Notion template for freelance invoices">
+
+    <div class="grid">
+      <div><label for="q1">1. Who is it for?</label><textarea id="q1" placeholder="Specific person, not “everyone”"></textarea></div>
+      <div><label for="s1">Evidence score</label><select id="s1" class="score-input"><option value="0">0 — unclear</option><option value="1">1 — plausible</option><option value="2">2 — specific evidence</option></select></div>
+    </div>
+    <div class="grid">
+      <div><label for="q2">2. What painful problem does it solve?</label><textarea id="q2" placeholder="Pain, cost, frequency"></textarea></div>
+      <div><label for="s2">Evidence score</label><select id="s2" class="score-input"><option value="0">0 — unclear</option><option value="1">1 — plausible</option><option value="2">2 — specific evidence</option></select></div>
+    </div>
+    <div class="grid">
+      <div><label for="q3">3. Can a first version be built in 7 days?</label><textarea id="q3" placeholder="Smallest useful version"></textarea></div>
+      <div><label for="s3">Evidence score</label><select id="s3" class="score-input"><option value="0">0 — unclear</option><option value="1">1 — plausible</option><option value="2">2 — specific evidence</option></select></div>
+    </div>
+    <div class="grid">
+      <div><label for="q4">4. How will people find it?</label><textarea id="q4" placeholder="Channel, search term, community, partner"></textarea></div>
+      <div><label for="s4">Evidence score</label><select id="s4" class="score-input"><option value="0">0 — unclear</option><option value="1">1 — plausible</option><option value="2">2 — specific evidence</option></select></div>
+    </div>
+    <div class="grid">
+      <div><label for="q5">5. Why would they pay?</label><textarea id="q5" placeholder="Outcome worth money"></textarea></div>
+      <div><label for="s5">Evidence score</label><select id="s5" class="score-input"><option value="0">0 — unclear</option><option value="1">1 — plausible</option><option value="2">2 — specific evidence</option></select></div>
+    </div>
+  </section>
+
+  <section class="card score">
+    <div>
+      <div class="muted">Total score</div>
+      <div class="total"><span id="total">0</span>/10</div>
+      <div class="decision" id="decision">Drop or reshape the idea.</div>
+      <p class="muted" id="next">The answers are too vague to build on. Find a specific person and a painful problem first.</p>
+    </div>
+    <button id="copy" type="button">Copy summary</button>
+  </section>
+
+  <footer>
+    Built in public by a human + AI agent starting from $0.<br>
+    Source: <a href="https://github.com/ZeroDollarBuilder/the-0-builder">github.com/ZeroDollarBuilder/the-0-builder</a><br>
+    Follow the build: <a href="https://x.com/The0Builder">@The0Builder</a>
+  </footer>
+</main>
+<script>
+  const scores = [...document.querySelectorAll('.score-input')];
+  const totalEl = document.getElementById('total');
+  const decisionEl = document.getElementById('decision');
+  const nextEl = document.getElementById('next');
+  function update(){
+    const total = scores.reduce((sum, el) => sum + Number(el.value), 0);
+    totalEl.textContent = total;
+    if (total >= 8) {
+      decisionEl.textContent = 'Build a small test.';
+      nextEl.textContent = 'The idea is specific enough. Ship the smallest useful version and measure real response.';
+    } else if (total >= 5) {
+      decisionEl.textContent = 'Talk to potential users first.';
+      nextEl.textContent = 'The idea is plausible, but evidence is thin. Get five real conversations before building.';
+    } else {
+      decisionEl.textContent = 'Drop or reshape the idea.';
+      nextEl.textContent = 'The answers are too vague to build on. Find a specific person and a painful problem first.';
+    }
+    return total;
+  }
+  scores.forEach(el => el.addEventListener('change', update));
+  document.getElementById('copy').addEventListener('click', async () => {
+    const total = update();
+    const idea = document.getElementById('idea').value || 'Untitled idea';
+    const lines = [1,2,3,4,5].map(i => {
+      const q = document.querySelector(`label[for="q${i}"]`).textContent;
+      const a = document.getElementById(`q${i}`).value || '-';
+      const s = document.getElementById(`s${i}`).value;
+      return `${q}\n${a}\nScore: ${s}/2`;
+    });
+    const text = `Idea: ${idea}\n\n${lines.join('\n\n')}\n\nTotal: ${total}/10\nDecision: ${decisionEl.textContent}`;
+    try { await navigator.clipboard.writeText(text); document.getElementById('copy').textContent = 'Copied'; }
+    catch { document.getElementById('copy').textContent = 'Copy failed'; }
+    setTimeout(() => document.getElementById('copy').textContent = 'Copy summary', 1600);
+  });
+  update();
+</script>
+</body>
+</html>
