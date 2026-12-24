@@ -1,0 +1,13 @@
+name = "gift-deal-radar-api"
+main = "src/index.js"
+compatibility_date = "2026-12-25"
+workers_dev = true
+[vars]
+APP_URL = "https://zerodollarbuilder.github.io/the-0-builder/telegram.html"
+YGIFT_URL = "https://ygift.app/api/public/snapshot"
+[triggers]
+crons = ["*/5 * * * *"]
+[[d1_databases]]
+binding = "DB"
+database_name = "gift-deal-radar-db"
+database_id = "66acb455-01fe-4dd3-9eb2-01cacfa7cbb4"
