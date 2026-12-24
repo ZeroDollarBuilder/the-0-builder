@@ -3,129 +3,171 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The $0 Builder — Telegram Mini App</title>
-<meta name="description" content="The $0 Builder inside Telegram: validate an idea, check numbers and follow the build.">
+<title>Gift Deal Radar — The $0 Builder</title>
+<meta name="description" content="Telegram gift deals: floor drops, liquid collections and watchlist alerts inside Telegram.">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-  :root { color-scheme: dark; --bg:#07110d; --card:#0d1f16; --line:#1f4d33; --text:#eef7f1; --muted:#a7b8ad; --accent:#35d07f; }
+  :root { color-scheme: dark; --bg:#07110d; --card:#0d1f16; --line:#1f4d33; --text:#eef7f1; --muted:#a7b8ad; --accent:#35d07f; --warn:#ffd166; --bad:#ff6b6b; }
   * { box-sizing:border-box; }
   body { margin:0; font-family:Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; background:radial-gradient(800px 460px at 15% -10%, #14452c 0, transparent 60%), var(--bg); color:var(--text); }
-  main { max-width:720px; margin:0 auto; padding:28px 18px 96px; }
+  main { max-width:760px; margin:0 auto; padding:28px 18px 96px; }
   .brand { color:var(--accent); font-weight:900; letter-spacing:.13em; text-transform:uppercase; font-size:12px; }
-  h1 { font-size:42px; line-height:1.02; margin:12px 0; }
+  h1 { font-size:44px; line-height:1.02; margin:12px 0; }
   .sub { color:var(--muted); line-height:1.55; font-size:17px; }
-  .tabs { display:flex; gap:8px; margin:24px 0; }
+  .controls { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:22px 0 6px; }
+  label { font-weight:800; font-size:13px; color:var(--muted); }
+  input, select { width:100%; margin-top:6px; border:1px solid var(--line); border-radius:12px; background:#08150f; color:var(--text); padding:12px; font:inherit; }
+  .tabs { display:flex; gap:8px; margin:18px 0; }
   .tab { flex:1; border:1px solid var(--line); background:rgba(13,31,22,.7); color:var(--muted); border-radius:999px; padding:11px 8px; font-weight:800; cursor:pointer; }
   .tab.active { background:var(--accent); color:#04120a; border-color:var(--accent); }
-  .panel { display:none; }
-  .panel.active { display:block; }
-  .card { background:rgba(13,31,22,.9); border:1px solid var(--line); border-radius:20px; padding:20px; margin-top:14px; }
-  label { display:block; font-weight:800; margin:16px 0 8px; }
-  label:first-child { margin-top:0; }
-  input, textarea, select { width:100%; border:1px solid var(--line); border-radius:12px; background:#08150f; color:var(--text); padding:12px 14px; font:inherit; }
-  textarea { min-height:64px; resize:vertical; }
-  .score { font-size:44px; font-weight:900; color:var(--accent); }
-  .decision { font-size:20px; font-weight:900; margin-top:4px; }
-  .muted { color:var(--muted); line-height:1.55; }
-  .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-  .value { font-size:34px; font-weight:900; color:var(--accent); }
-  button.action { width:100%; border:0; border-radius:999px; background:var(--accent); color:#04120a; font-weight:900; padding:14px 18px; cursor:pointer; font:inherit; margin-top:16px; }
+  .card { background:rgba(13,31,22,.92); border:1px solid var(--line); border-radius:20px; padding:18px; margin-top:12px; }
+  .row { display:flex; justify-content:space-between; gap:14px; align-items:flex-start; }
+  .name { font-size:20px; font-weight:900; }
+  .muted { color:var(--muted); line-height:1.5; }
+  .price { font-size:24px; font-weight:900; color:var(--accent); white-space:nowrap; }
+  .badge { display:inline-block; border:1px solid var(--line); border-radius:999px; padding:4px 9px; margin:8px 6px 0 0; color:var(--muted); font-size:13px; font-weight:700; }
+  .down { color:var(--accent); } .up { color:var(--warn); }
+  button.action { border:0; border-radius:999px; background:var(--accent); color:#04120a; font-weight:900; padding:10px 14px; cursor:pointer; font:inherit; }
+  button.ghost { border:1px solid var(--line); border-radius:999px; background:transparent; color:var(--text); font-weight:800; padding:10px 14px; cursor:pointer; font:inherit; }
+  .actions { display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; }
   a { color:var(--accent); }
+  @media (max-width:560px){ .controls{grid-template-columns:1fr;} h1{font-size:38px;} }
 </style>
 </head>
 <body>
 <main>
   <div class="brand">The $0 Builder</div>
-  <h1>Build from $0, inside Telegram.</h1>
-  <p class="sub">One human + one AI agent testing AI tools, digital products and simple online business systems in public.</p>
+  <h1>Gift Deal Radar</h1>
+  <p class="sub">Telegram gift floor drops and liquid collections, ranked for deal hunters. Free data, no inventory, no fake promises.</p>
 
-  <div class="tabs">
-    <button class="tab active" data-panel="validator">Validator</button>
-    <button class="tab" data-panel="numbers">Numbers</button>
-    <button class="tab" data-panel="about">About</button>
+  <div class="controls">
+    <label>Max floor, TON<input id="budget" type="number" min="0" step="0.1" value="20"></label>
+    <label>Sort by<select id="sort">
+      <option value="deal">Best deal score</option>
+      <option value="drop24">Biggest 24h drop</option>
+      <option value="drop7">Biggest 7d drop</option>
+      <option value="sales">Most sales 24h</option>
+      <option value="floor">Cheapest floor</option>
+    </select></label>
   </div>
 
-  <section id="validator" class="panel active">
-    <div class="card">
-      <label for="idea">Idea name</label>
-      <input id="idea" placeholder="Example: Notion template for freelancers">
-      <label for="q1">Who is it for?</label><textarea id="q1" placeholder="Specific person, not everyone"></textarea>
-      <label for="s1">Evidence score</label><select id="s1" class="score-input"><option value="0">0 — unclear</option><option value="1">1 — plausible</option><option value="2">2 — specific evidence</option></select>
-      <label for="q2">What painful problem does it solve?</label><textarea id="q2" placeholder="Pain, cost, frequency"></textarea>
-      <label for="s2">Evidence score</label><select id="s2" class="score-input"><option value="0">0 — unclear</option><option value="1">1 — plausible</option><option value="2">2 — specific evidence</option></select>
-      <label for="q3">Can a first version be built in 7 days?</label><textarea id="q3" placeholder="Smallest useful version"></textarea>
-      <label for="s3">Evidence score</label><select id="s3" class="score-input"><option value="0">0 — unclear</option><option value="1">1 — plausible</option><option value="2">2 — specific evidence</option></select>
-      <label for="q4">How will people find it?</label><textarea id="q4" placeholder="Channel, search term, community"></textarea>
-      <label for="s4">Evidence score</label><select id="s4" class="score-input"><option value="0">0 — unclear</option><option value="1">1 — plausible</option><option value="2">2 — specific evidence</option></select>
-      <label for="q5">Why would they pay?</label><textarea id="q5" placeholder="Outcome worth money"></textarea>
-      <label for="s5">Evidence score</label><select id="s5" class="score-input"><option value="0">0 — unclear</option><option value="1">1 — plausible</option><option value="2">2 — specific evidence</option></select>
-    </div>
-    <div class="card">
-      <div class="muted">Total score</div>
-      <div class="score"><span id="total">0</span>/10</div>
-      <div class="decision" id="decision">Drop or reshape the idea.</div>
-      <p class="muted" id="next">Find a specific person and a painful problem first.</p>
-      <button class="action" id="share" type="button">Share result</button>
-    </div>
-  </section>
+  <div class="tabs">
+    <button class="tab active" data-view="deals">Deals</button>
+    <button class="tab" data-view="watch">Watchlist</button>
+    <button class="tab" data-view="about">About</button>
+  </div>
 
-  <section id="numbers" class="panel">
-    <div class="grid">
-      <div class="card"><div class="muted">Revenue</div><div class="value">$0</div><p class="muted">First milestone: $100 online.</p></div>
-      <div class="card"><div class="muted">X followers</div><div class="value">0</div><p class="muted">Launch day: 2026-12-24.</p></div>
-      <div class="card"><div class="muted">Free products</div><div class="value">2</div><p class="muted">Idea Validator and Launch Checklist.</p></div>
-      <div class="card"><div class="muted">Customers</div><div class="value">0</div><p class="muted">No fake traction.</p></div>
-    </div>
-    <div class="card"><p class="muted">Full dashboard: <a href="numbers.html">Numbers</a></p></div>
-  </section>
+  <div id="status" class="muted">Loading live gift data…</div>
+  <section id="list"></section>
 
-  <section id="about" class="panel">
-    <div class="card">
-      <p class="muted">Rules: no fake income screenshots, no copied content, no easy-money promises, share numbers even at $0, build something useful before selling.</p>
-      <p class="muted">Follow on <a href="https://x.com/The0Builder">X @The0Builder</a>.<br>Source on <a href="https://github.com/ZeroDollarBuilder/the-0-builder">GitHub</a>.</p>
-    </div>
-  </section>
+  <div class="card">
+    <p class="muted">Data: public Ygift snapshot, refreshed hourly. Prices are estimates from observed listings and sales, not offers to buy or sell and not financial advice. Check the marketplace before trading.</p>
+    <p class="muted">Built by <a href="https://x.com/The0Builder">The $0 Builder</a>: one human + one AI agent starting from $0.</p>
+  </div>
 </main>
 <script>
   const tg = window.Telegram && window.Telegram.WebApp;
   if (tg) { tg.ready(); tg.expand(); }
-  document.querySelectorAll('.tab').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById(btn.dataset.panel).classList.add('active');
-      if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
-    });
-  });
-  const scores = [...document.querySelectorAll('.score-input')];
-  function update(){
-    const total = scores.reduce((sum, el) => sum + Number(el.value), 0);
-    document.getElementById('total').textContent = total;
-    const decision = document.getElementById('decision');
-    const next = document.getElementById('next');
-    if (total >= 8) { decision.textContent = 'Build a small test.'; next.textContent = 'Ship the smallest useful version and measure real response.'; }
-    else if (total >= 5) { decision.textContent = 'Talk to potential users first.'; next.textContent = 'Get five real conversations before building.'; }
-    else { decision.textContent = 'Drop or reshape the idea.'; next.textContent = 'Find a specific person and a painful problem first.'; }
-    return total;
+  const state = { collections: [], view: 'deals', watch: new Set(JSON.parse(localStorage.getItem('giftRadarWatch') || '[]')) };
+  const list = document.getElementById('list');
+  const status = document.getElementById('status');
+  const budget = document.getElementById('budget');
+  const sort = document.getElementById('sort');
+
+  function num(v){ const n = Number(v); return Number.isFinite(n) ? n : 0; }
+  function floorTon(c){ return num(c.floor_ton || c.lowest_ask_ton || c.ask_ton || c.floor?.ton || c.price_ton); }
+  function floorUsd(c){ return num(c.floor_usd || c.lowest_ask_usd || c.ask_usd || c.floor?.usd || c.price_usd); }
+  function change24(c){ return num(c.change_24h ?? c.ask_change_24h ?? c.change24h); }
+  function change7(c){ return num(c.change_7d ?? c.ask_change_7d ?? c.change7d); }
+  function sales24(c){ return num(c.sales_24h || c.sales24h); }
+  function volume24(c){ return num(c.volume_24h_ton || c.volume_ton_24h || c.volume_24h); }
+  function nameOf(c){ return c.name || c.collection || c.title || c.slug || 'Gift collection'; }
+  function venueOf(c){ return c.floor_venue || c.lowest_ask_venue || c.venue || 'market'; }
+  function score(c){
+    const drop = Math.max(0, -change24(c)) * 2 + Math.max(0, -change7(c));
+    const liquidity = Math.min(40, Math.log10(sales24(c) + 1) * 18);
+    const cheap = floorTon(c) > 0 ? Math.max(0, 20 - floorTon(c)) : 0;
+    return Math.round(drop + liquidity + cheap);
   }
-  scores.forEach(el => el.addEventListener('change', update));
-  document.getElementById('share').addEventListener('click', () => {
-    const total = update();
-    const idea = document.getElementById('idea').value || 'My idea';
-    const text = `${idea}: ${total}/10 on Idea Validator by The $0 Builder. ${document.getElementById('decision').textContent}`;
-    const url = 'https://zerodollarbuilder.github.io/the-0-builder/telegram.html';
-    if (tg && tg.openTelegramLink) {
-      tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`);
-    } else if (navigator.share) {
-      navigator.share({ title: 'Idea Validator', text, url });
-    } else {
-      navigator.clipboard && navigator.clipboard.writeText(`${text} ${url}`);
-      document.getElementById('share').textContent = 'Copied';
-      setTimeout(() => document.getElementById('share').textContent = 'Share result', 1600);
+  function saveWatch(){ localStorage.setItem('giftRadarWatch', JSON.stringify([...state.watch])); }
+  function fmtPct(v){ return `${v > 0 ? '+' : ''}${v.toFixed(1)}%`; }
+
+  function render(){
+    let rows = state.collections.filter(c => floorTon(c) > 0 && floorTon(c) <= (Number(budget.value) || Infinity));
+    if (state.view === 'watch') rows = rows.filter(c => state.watch.has(nameOf(c)));
+    if (state.view === 'about') {
+      list.innerHTML = `<div class="card"><div class="name">How it works</div><p class="muted">Radar ranks collections by floor drop, 24h sales liquidity and cheap entry price. Watchlist is saved on this device. Instant Telegram alerts and paid Stars filters come next, after the bot is connected.</p><p class="muted">Free tier: delayed public snapshot. Paid tier later: instant alerts, model/backdrop filters, below-floor listings and portfolio tracking.</p></div>`;
+      return;
     }
-  });
-  update();
+    const mode = sort.value;
+    rows.sort((a,b) => {
+      if (mode === 'drop24') return change24(a) - change24(b);
+      if (mode === 'drop7') return change7(a) - change7(b);
+      if (mode === 'sales') return sales24(b) - sales24(a);
+      if (mode === 'floor') return floorTon(a) - floorTon(b);
+      return score(b) - score(a);
+    });
+    rows = rows.slice(0, 30);
+    if (!rows.length) {
+      list.innerHTML = `<div class="card"><div class="name">No deals in this filter.</div><p class="muted">Raise the max floor or add collections to your watchlist.</p></div>`;
+      return;
+    }
+    list.innerHTML = rows.map(c => {
+      const name = nameOf(c);
+      const watched = state.watch.has(name);
+      return `<article class="card">
+        <div class="row"><div><div class="name">${name}</div><div class="muted">Cheapest ask on ${venueOf(c)}</div></div><div class="price">${floorTon(c).toFixed(2)} TON</div></div>
+        <div>
+          <span class="badge">Score ${score(c)}</span>
+          <span class="badge ${change24(c) < 0 ? 'down' : 'up'}">24h ${fmtPct(change24(c))}</span>
+          <span class="badge ${change7(c) < 0 ? 'down' : 'up'}">7d ${fmtPct(change7(c))}</span>
+          <span class="badge">${sales24(c)} sales / 24h</span>
+          <span class="badge">${volume24(c).toFixed(1)} TON volume</span>
+          ${floorUsd(c) ? `<span class="badge">$${floorUsd(c).toFixed(2)}</span>` : ''}
+        </div>
+        <div class="actions">
+          <button class="ghost" data-watch="${name.replace(/"/g,'&quot;')}">${watched ? 'Watching' : 'Watch'}</button>
+          <button class="action" data-share="${name.replace(/"/g,'&quot;')}">Share deal</button>
+        </div>
+      </article>`;
+    }).join('');
+    list.querySelectorAll('[data-watch]').forEach(btn => btn.addEventListener('click', () => {
+      const name = btn.dataset.watch;
+      state.watch.has(name) ? state.watch.delete(name) : state.watch.add(name);
+      saveWatch(); render();
+      if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
+    }));
+    list.querySelectorAll('[data-share]').forEach(btn => btn.addEventListener('click', () => {
+      const c = state.collections.find(x => nameOf(x) === btn.dataset.share);
+      const text = `${btn.dataset.share}: floor ${floorTon(c).toFixed(2)} TON, 24h ${fmtPct(change24(c))}, ${sales24(c)} sales. Found with Gift Deal Radar.`;
+      const url = 'https://zerodollarbuilder.github.io/the-0-builder/telegram.html';
+      if (tg && tg.openTelegramLink) tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`);
+      else if (navigator.share) navigator.share({ title: 'Gift Deal Radar', text, url });
+      else navigator.clipboard && navigator.clipboard.writeText(`${text} ${url}`);
+    }));
+  }
+
+  document.querySelectorAll('.tab').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.view = btn.dataset.view;
+    render();
+  }));
+  budget.addEventListener('input', render);
+  sort.addEventListener('change', render);
+
+  fetch('https://ygift.app/api/public/snapshot')
+    .then(r => { if (!r.ok) throw new Error('Data request failed'); return r.json(); })
+    .then(data => {
+      state.collections = data.collections || [];
+      status.textContent = `Live snapshot: ${state.collections.length} collections${data.as_of ? ', as of ' + data.as_of : ''}.`;
+      render();
+    })
+    .catch(() => {
+      status.textContent = 'Live data is unavailable right now. Showing the product shell; try refresh in a minute.';
+      state.collections = [];
+      render();
+    });
 </script>
 </body>
 </html>
