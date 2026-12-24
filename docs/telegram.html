@@ -42,6 +42,9 @@
 
   <div class="controls">
     <label>Max floor, TON<input id="budget" type="number" min="0" step="0.1" value="20"></label>
+    <label>Search collection<input id="search" type="search" placeholder="Pepe, Snake, Ramen…"></label>
+    <label>Min sales 24h<input id="minSales" type="number" min="0" step="10" value="0"></label>
+    <label>Language<select id="lang"><option value="en">English</option><option value="ru">Русский</option></select></label>
     <label>Sort by<select id="sort">
       <option value="deal">Best deal score</option>
       <option value="drop24">Biggest 24h drop</option>
@@ -60,6 +63,8 @@
   <div id="status" class="muted">Loading live gift data…</div>
   <section id="list"></section>
 
+  <div class="card"><div class="name" id="alertTitle">Want floor-drop alerts?</div><p class="muted" id="alertText">Open the bot and keep this Mini App in Telegram. Instant watchlist alerts are the next build step; free radar stays public.</p><div class="actions"><a href="https://t.me/TheGiftDealRadarBot"><button class="action" type="button">Open @TheGiftDealRadarBot</button></a></div></div>
+
   <div class="card">
     <p class="muted">Data: public Ygift snapshot, refreshed hourly. Prices are estimates from observed listings and sales, not offers to buy or sell and not financial advice. Check the marketplace before trading.</p>
     <p class="muted">Built by <a href="https://x.com/The0Builder">The $0 Builder</a>: one human + one AI agent starting from $0.</p>
@@ -73,6 +78,9 @@
   const status = document.getElementById('status');
   const budget = document.getElementById('budget');
   const sort = document.getElementById('sort');
+  const search = document.getElementById('search');
+  const minSales = document.getElementById('minSales');
+  const lang = document.getElementById('lang');
 
   function num(v){ const n = Number(v); return Number.isFinite(n) ? n : 0; }
   function floorTon(c){ return num(c.price?.ton || c.floor_ton || c.lowest_ask_ton || c.ask_ton || c.floor?.ton || c.price_ton); }
@@ -93,7 +101,8 @@
   function fmtPct(v){ return `${v > 0 ? '+' : ''}${v.toFixed(1)}%`; }
 
   function render(){
-    let rows = state.collections.filter(c => floorTon(c) > 0 && floorTon(c) <= (Number(budget.value) || Infinity));
+    const q = (search.value || '').trim().toLowerCase();
+    let rows = state.collections.filter(c => floorTon(c) > 0 && floorTon(c) <= (Number(budget.value) || Infinity) && sales24(c) >= (Number(minSales.value) || 0) && (!q || nameOf(c).toLowerCase().includes(q)));
     if (state.view === 'watch') rows = rows.filter(c => state.watch.has(nameOf(c)));
     if (state.view === 'about') {
       list.innerHTML = `<div class="card"><div class="name">How it works</div><p class="muted">Radar ranks collections by floor drop, 24h sales liquidity and cheap entry price. Watchlist is saved on this device. Instant Telegram alerts and paid Stars filters come next, after the bot is connected.</p><p class="muted">Free tier: delayed public snapshot. Paid tier later: instant alerts, model/backdrop filters, below-floor listings and portfolio tracking.</p></div>`;
@@ -124,6 +133,7 @@
           <span class="badge">${sales24(c)} sales / 24h</span>
           <span class="badge">${volume24(c).toFixed(1)} TON volume</span>
           ${floorUsd(c) ? `<span class="badge">$${floorUsd(c).toFixed(2)}</span>` : ''}
+          <span class="badge">${change24(c) < -3 ? 'Floor dropping' : sales24(c) > 500 ? 'High liquidity' : floorTon(c) < 10 ? 'Cheap entry' : 'Watch'}</span>
         </div>
         <div class="actions">
           <button class="ghost" data-watch="${name.replace(/"/g,'&quot;')}">${watched ? 'Watching' : 'Watch'}</button>
@@ -155,6 +165,16 @@
   }));
   budget.addEventListener('input', render);
   sort.addEventListener('change', render);
+  search.addEventListener('input', render);
+  minSales.addEventListener('input', render);
+  lang.addEventListener('change', () => {
+    const ru = lang.value === 'ru';
+    document.querySelector('h1').textContent = ru ? 'Радар сделок подарков' : 'Gift Deal Radar';
+    document.querySelector('.sub').textContent = ru ? 'Падения floor и ликвидные коллекции Telegram Gifts. Бесплатные данные, без инвентаря и фейковых обещаний.' : 'Telegram gift floor drops and liquid collections, ranked for deal hunters. Free data, no inventory, no fake promises.';
+    document.getElementById('alertTitle').textContent = ru ? 'Нужны алерты о падениях floor?' : 'Want floor-drop alerts?';
+    document.getElementById('alertText').textContent = ru ? 'Открой бота и держи Mini App в Telegram. Мгновенные алерты по watchlist — следующий шаг; бесплатный радар останется публичным.' : 'Open the bot and keep this Mini App in Telegram. Instant watchlist alerts are the next build step; free radar stays public.';
+    render();
+  });
 
   fetch('https://ygift.app/api/public/snapshot')
     .then(r => { if (!r.ok) throw new Error('Data request failed'); return r.json(); })
