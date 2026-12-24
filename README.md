@@ -1,0 +1,31 @@
+# The $0 Builder
+
+Starting from $0. One human. One AI agent.
+
+We test AI tools, digital products and simple online business systems in public, with real numbers, wins and mistakes.
+
+Goal: first $100 online.
+
+## What lives here
+
+- `products/` — small free tools, templates and micro-products we build and test
+- `experiments/` — build logs, results and lessons from each test
+- `templates/` — reusable checklists and worksheets
+
+## Rules
+
+1. No fake income screenshots
+2. No copied content
+3. No promising easy money
+4. Share the numbers, even when they're $0
+5. Build something useful before trying to sell
+
+Trust is the first asset.
+
+## Current status
+
+- Revenue: $0
+- Audience: starting from zero
+- First milestone: first $100 online
+
+Follow the build on X: [@The0Builder](https://x.com/The0Builder)
