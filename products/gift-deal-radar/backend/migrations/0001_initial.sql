@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS users (tg_user_id TEXT PRIMARY KEY, chat_id TEXT, lang TEXT DEFAULT 'ru', alerts_enabled INTEGER DEFAULT 0, blocked INTEGER DEFAULT 0, created_at TEXT, updated_at TEXT);
+CREATE TABLE IF NOT EXISTS collections (collection_key TEXT PRIMARY KEY, name TEXT, floor_ton REAL, floor_usd REAL, change_24h REAL, change_7d REAL, sales_24h INTEGER, volume_24h_ton REAL, telegram_listings INTEGER, lowest_ask_market TEXT, snapshot_as_of TEXT, updated_at TEXT);
+CREATE TABLE IF NOT EXISTS watchlists (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id TEXT, collection_key TEXT, created_at TEXT, UNIQUE(user_id, collection_key));
+CREATE TABLE IF NOT EXISTS alerts (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id TEXT, collection_key TEXT, enabled INTEGER DEFAULT 1, threshold_pct REAL DEFAULT 5.0, cooldown_minutes INTEGER DEFAULT 720, armed INTEGER DEFAULT 1, last_sent_at TEXT, last_snapshot_as_of TEXT, created_at TEXT, UNIQUE(user_id, collection_key));
+CREATE TABLE IF NOT EXISTS outbox (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id TEXT, chat_id TEXT, dedupe_key TEXT UNIQUE, message_text TEXT, status TEXT DEFAULT 'pending', attempts INTEGER DEFAULT 0, next_attempt_at TEXT, created_at TEXT, sent_at TEXT);
+CREATE TABLE IF NOT EXISTS bot_updates (update_id TEXT PRIMARY KEY, status TEXT, created_at TEXT, processed_at TEXT);
+CREATE TABLE IF NOT EXISTS payments (payment_id TEXT PRIMARY KEY, user_id TEXT, invoice_payload TEXT UNIQUE, amount_stars INTEGER, currency TEXT DEFAULT 'XTR', charge_id TEXT UNIQUE, plan TEXT, status TEXT, paid_at TEXT, expires_at TEXT, refunded_at TEXT, created_at TEXT);
+CREATE TABLE IF NOT EXISTS entitlements (user_id TEXT PRIMARY KEY, plan TEXT DEFAULT 'free', active_until TEXT, updated_at TEXT);
