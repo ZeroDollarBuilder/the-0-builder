@@ -45,3 +45,5 @@ Follow the build on X: [@The0Builder](https://x.com/The0Builder)
 ## Telegram Mini App
 
 Gift Deal Radar ranks Telegram gift collections by floor drops, liquidity and cheap entry price. It runs as a Telegram Mini App page on the project website.
+
+- [Gift Deal Radar](products/gift-deal-radar/README.md) — Telegram Mini App for gift floor drops and liquid collections.
