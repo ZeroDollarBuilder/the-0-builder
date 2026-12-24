@@ -75,14 +75,14 @@
   const sort = document.getElementById('sort');
 
   function num(v){ const n = Number(v); return Number.isFinite(n) ? n : 0; }
-  function floorTon(c){ return num(c.floor_ton || c.lowest_ask_ton || c.ask_ton || c.floor?.ton || c.price_ton); }
-  function floorUsd(c){ return num(c.floor_usd || c.lowest_ask_usd || c.ask_usd || c.floor?.usd || c.price_usd); }
-  function change24(c){ return num(c.change_24h ?? c.ask_change_24h ?? c.change24h); }
-  function change7(c){ return num(c.change_7d ?? c.ask_change_7d ?? c.change7d); }
+  function floorTon(c){ return num(c.price?.ton || c.floor_ton || c.lowest_ask_ton || c.ask_ton || c.floor?.ton || c.price_ton); }
+  function floorUsd(c){ return num(c.price?.usd || c.floor_usd || c.lowest_ask_usd || c.ask_usd || c.floor?.usd || c.price_usd); }
+  function change24(c){ return num(c.change_24h_percent ?? c.change_24h ?? c.ask_change_24h ?? c.change24h); }
+  function change7(c){ return num(c.change_7d_percent ?? c.change_7d ?? c.ask_change_7d ?? c.change7d); }
   function sales24(c){ return num(c.sales_24h || c.sales24h); }
   function volume24(c){ return num(c.volume_24h_ton || c.volume_ton_24h || c.volume_24h); }
   function nameOf(c){ return c.name || c.collection || c.title || c.slug || 'Gift collection'; }
-  function venueOf(c){ return c.floor_venue || c.lowest_ask_venue || c.venue || 'market'; }
+  function venueOf(c){ return c.lowest_ask_market || c.floor_venue || c.lowest_ask_venue || c.venue || 'market'; }
   function score(c){
     const drop = Math.max(0, -change24(c)) * 2 + Math.max(0, -change7(c));
     const liquidity = Math.min(40, Math.log10(sales24(c) + 1) * 18);
