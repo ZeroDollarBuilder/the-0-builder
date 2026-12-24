@@ -3,3 +3,7 @@
 Each experiment gets a short log: what we built, what happened, the numbers, and what we learned.
 
 No invented results. If revenue is $0, the log says $0.
+
+## Logs
+
+- [Launch day — 2026-12-24](2026-12-24-launch-day.md)
