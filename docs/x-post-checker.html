@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X Post Checker — The $0 Builder</title>
+<meta name="description" content="Check a draft X post before publishing: concrete facts, a clear first line, no engagement bait, no closing question.">
+<meta property="og:title" content="X Post Checker — The $0 Builder">
+<meta property="og:description" content="Paste a draft. Get a score and the exact fixes before you post.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<style>
+  :root { color-scheme: dark; --bg:#07110d; --card:#0d1f16; --line:#1f4d33; --text:#eef7f1; --muted:#a7b8ad; --accent:#35d07f; --warn:#f5c451; --fail:#ff7a7a; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; background:radial-gradient(900px 500px at 20% -10%, #123b26 0, transparent 60%), var(--bg); color:var(--text); }
+  main { max-width:860px; margin:0 auto; padding:48px 20px 64px; }
+  .brand { color:var(--accent); font-weight:800; letter-spacing:.14em; text-transform:uppercase; font-size:13px; }
+  h1 { font-size:clamp(36px,6vw,64px); line-height:1.02; margin:14px 0; }
+  .sub { color:var(--muted); font-size:18px; line-height:1.55; max-width:680px; }
+  .card { background:rgba(13,31,22,.88); border:1px solid var(--line); border-radius:20px; padding:22px; margin-top:22px; box-shadow:0 20px 60px rgba(0,0,0,.28); }
+  label { display:block; font-weight:700; margin-bottom:8px; }
+  textarea { width:100%; min-height:130px; resize:vertical; border:1px solid var(--line); border-radius:12px; background:#08150f; color:var(--text); padding:12px 14px; font:inherit; line-height:1.5; }
+  .meta { display:flex; justify-content:space-between; color:var(--muted); font-size:14px; margin-top:8px; }
+  .meta .over { color:var(--fail); font-weight:700; }
+  .score { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+  .total { font-size:52px; font-weight:900; color:var(--accent); line-height:1; }
+  .decision { font-size:20px; font-weight:800; margin-top:6px; }
+  .muted { color:var(--muted); line-height:1.55; }
+  button { border:0; border-radius:999px; background:var(--accent); color:#04120a; font-weight:900; padding:13px 20px; cursor:pointer; font:inherit; }
+  button:hover { filter:brightness(1.06); }
+  ul.checks { list-style:none; margin:0; padding:0; }
+  ul.checks li { display:flex; gap:12px; padding:14px 0; border-top:1px solid var(--line); }
+  ul.checks li:first-child { border-top:0; padding-top:2px; }
+  .dot { flex:0 0 26px; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-weight:900; font-size:14px; margin-top:1px; }
+  .pass .dot { background:rgba(53,208,127,.18); color:var(--accent); }
+  .warn .dot { background:rgba(245,196,81,.16); color:var(--warn); }
+  .fail .dot { background:rgba(255,122,122,.14); color:var(--fail); }
+  .check-name { font-weight:800; }
+  .check-fix { color:var(--muted); line-height:1.5; margin-top:2px; }
+  a { color:var(--accent); }
+  footer { color:var(--muted); margin-top:28px; line-height:1.6; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">The $0 Builder</div>
+  <h1>X Post Checker</h1>
+  <p class="sub">Paste a draft before you post. It checks the things that decide whether a small account gets read: a concrete fact, a clear first line, a reason to reply — and none of the engagement-bait patterns that get posts buried.</p>
+
+  <section class="card">
+    <label for="draft">Your draft</label>
+    <textarea id="draft" maxlength="2000">139 Telegram gift collections tracked today. Biggest min-price drop: Input Key, -16.82% to $6.67, with 454 sales in 24 hours. Analytics, not a buy signal.</textarea>
+    <div class="meta"><span>Checked live as you type. Nothing leaves your browser.</span><span id="count"></span></div>
+  </section>
+
+  <section class="card score">
+    <div>
+      <div class="muted">Score</div>
+      <div class="total"><span id="total">0</span>/100</div>
+      <div class="decision" id="decision"></div>
+    </div>
+    <button id="copy" type="button">Copy report</button>
+  </section>
+
+  <section class="card">
+    <ul class="checks" id="checks"></ul>
+  </section>
+
+  <footer>
+    Built in public by <a href="https://x.com/The0Builder">@The0Builder</a> — starting from $0, one free tool at a time.
+    Rules come from our own posting playbook: facts over opinions, no closing questions, no bait.
+  </footer>
+</main>
+<script>
+"use strict";
+/* Pure checker: text in, checks out. No DOM in here, so it stays testable. */
+function checkPost(raw) {
+  var text = (raw || "").trim();
+  var checks = [];
+  function add(name, status, points, fix) { checks.push({ name: name, status: status, points: points, fix: fix }); }
+  if (!text) {
+    add("Draft", "fail", 0, "Paste a draft first. An empty post scores zero everywhere.");
+    return { score: 0, checks: checks };
+  }
+  var lower = text.toLowerCase();
+  var firstLine = text.split(/\n/)[0].trim();
+  if (firstLine.length > 140) firstLine = (firstLine.match(/^[^.!?]+[.!?]?/) || [firstLine])[0].trim();
+  var lastSentence = text.split(/[.!?]+/).filter(Boolean).pop() || "";
+
+  // 1. Concrete fact / number (20)
+  var numbers = text.match(/\d[\d.,]*\s*(%|x|\$|€|£|k|m|hours?|days?|minutes?)?/gi) || [];
+  if (numbers.length >= 2) add("Concrete facts", "pass", 20, numbers.length + " numbers found (" + numbers.slice(0, 3).join(", ") + "). A reader can verify or act on this.");
+  else if (numbers.length === 1) add("Concrete facts", "warn", 12, "One number (" + numbers[0] + "). A second fact — a price, a count, a timeframe — makes it land harder.");
+  else add("Concrete facts", "fail", 0, "No number anywhere. Add one real fact: a price, a result, a count, a date. Opinions get scrolled past.");
+
+  // 2. First line carries the value (20)
+  var vagueOpen = /^(i|we|today i|just|so|well|hey|excited|happy|thinking|some thoughts)\b/i.test(firstLine);
+  var firstHasNumber = /\d/.test(firstLine);
+  if (firstLine.length > 140) add("First line", "warn", 10, "First line is " + firstLine.length + " characters. The feed truncates — put the payoff in the first ~100.");
+  else if (vagueOpen && !firstHasNumber) add("First line", "fail", 4, "Opens with you, not the value. Lead with the result or the fact; put yourself second.");
+  else if (firstHasNumber) add("First line", "pass", 20, "The fact is in line one. That is what stops the scroll.");
+  else add("First line", "warn", 12, "Clear, but no fact in line one. Moving your strongest number up usually doubles the hook.");
+
+  // 3. No closing question (15) — house rule: it reads as engagement bait
+  if (/\?\s*$/.test(text)) add("No closing question", "fail", 0, "Ends with a question. It reads as bait and rarely earns real replies. End on the sharpest statement instead.");
+  else if (text.indexOf("?") !== -1) add("No closing question", "warn", 10, "There is a question mid-post. Fine if it is real — just never end on one.");
+  else add("No closing question", "pass", 15, "Ends on a statement. Clean.");
+
+  // 4. Engagement bait (15)
+  var bait = ["agree?", "thoughts?", "what do you think", "retweet if", "like if", "follow for", "follow me", "comment below", "tag someone", "who else", "am i the only", "unpopular opinion", "hot take", "let that sink in", "read that again", "dm me", "link in bio"];
+  var baitHit = bait.filter(function (b) { return lower.indexOf(b) !== -1; });
+  if (baitHit.length) add("No engagement bait", "fail", 0, "Bait phrase found: “" + baitHit[0] + "”. Delete it — the fact is the hook.");
+  else add("No engagement bait", "pass", 15, "No bait phrases. The post earns replies on substance.");
+
+  // 5. Generic wording (10)
+  var generic = ["game changer", "game-changer", "unlock", "leverage", "synergy", "in today's world", "ever-evolving", "delve", "landscape", "journey", "hustle", "grind", "mindset", "success is", "never give up", "consistency is key", "value proposition", "disrupt"];
+  var genHit = generic.filter(function (g) { return lower.indexOf(g) !== -1; });
+  if (genHit.length >= 2) add("Specific wording", "fail", 0, "Generic phrases: " + genHit.slice(0, 3).join(", ") + ". Replace each with the concrete thing you actually did or saw.");
+  else if (genHit.length === 1) add("Specific wording", "warn", 6, "One generic phrase: “" + genHit[0] + "”. Swap it for the specific detail behind it.");
+  else add("Specific wording", "pass", 10, "No filler phrases. Every word is doing work.");
+
+  // 6. Reason to reply / quote / share (10)
+  var tension = /\b(but|because|instead|mistake|learned|wrong|vs\.?|versus|stopped|quit|failed|surprised|actually|beat|more than|less than)\b/i.test(text);
+  if (tension) add("Reason to reply", "pass", 10, "There is tension or a lesson in it — that is what people quote and argue with.");
+  else add("Reason to reply", "warn", 4, "Nothing to push against. Add the contrast: what you expected vs what happened, or the mistake behind the number.");
+
+  // 7. Length & stuffing (10)
+  var tags = (text.match(/#\w+/g) || []).length;
+  var links = (text.match(/https?:\/\//g) || []).length;
+  if (text.length > 280) add("Length", "fail", 0, text.length + " characters — over the 280 limit for a standard post. Cut to the fact and the lesson.");
+  else if (tags > 2) add("Length", "warn", 5, tags + " hashtags reads as spam on X. Zero or one is the norm for accounts that grow.");
+  else if (links > 0) add("Length", "warn", 7, "A link in the main post tends to suppress reach. Post the substance, put the link in the first reply.");
+  else if (text.length < 60) add("Length", "warn", 6, text.length + " characters is thin. One more concrete detail usually earns the reply.");
+  else add("Length", "pass", 10, text.length + " characters, no stuffing. Right-sized.");
+
+  var score = checks.reduce(function (s, c) { return s + c.points; }, 0);
+  return { score: score, checks: checks };
+}
+
+function verdict(score) {
+  if (score >= 85) return "Post it.";
+  if (score >= 65) return "Close. Fix the warnings, then post.";
+  if (score >= 40) return "Not yet. The fixes below are the post.";
+  return "Rewrite around one real fact.";
+}
+
+/* DOM wiring */
+var draft = document.getElementById("draft");
+var checksEl = document.getElementById("checks");
+var icons = { pass: "✓", warn: "!", fail: "✕" };
+function render() {
+  var r = checkPost(draft.value);
+  document.getElementById("total").textContent = r.score;
+  document.getElementById("decision").textContent = verdict(r.score);
+  var n = draft.value.trim().length;
+  var count = document.getElementById("count");
+  count.textContent = n + " / 280";
+  count.className = n > 280 ? "over" : "";
+  checksEl.innerHTML = r.checks.map(function (c) {
+    return '<li class="' + c.status + '"><span class="dot">' + icons[c.status] + '</span><div>' +
+      '<div class="check-name">' + c.name + '</div><div class="check-fix">' + c.fix + '</div></div></li>';
+  }).join("");
+}
+draft.addEventListener("input", render);
+render();
+document.getElementById("copy").addEventListener("click", function () {
+  var r = checkPost(draft.value);
+  var lines = ["X Post Checker — " + r.score + "/100. " + verdict(r.score), ""];
+  r.checks.forEach(function (c) { lines.push(icons[c.status] + " " + c.name + ": " + c.fix); });
+  lines.push("", "Draft:", draft.value.trim());
+  navigator.clipboard.writeText(lines.join("\n")).then(function () {
+    document.getElementById("copy").textContent = "Copied";
+    setTimeout(function () { document.getElementById("copy").textContent = "Copy report"; }, 1600);
+  });
+});
+</script>
+</body>
+</html>
