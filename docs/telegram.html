@@ -7,39 +7,41 @@
 <meta name="description" content="Telegram gift deals: floor drops, liquid collections and watchlist alerts inside Telegram.">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{color-scheme:light dark;--bg:#F2EFE7;--surface:#FAF8F2;--sub:#E9E6DC;--text:#222822;--muted:#596158;--line:#C9CEC4;--rust:#843D2D;--teal:#28685E;--amber:#B7791F}
-@media(prefers-color-scheme:dark){:root{--bg:#141713;--surface:#1B201B;--sub:#232A23;--text:#F0EFE7;--muted:#BDC5BB;--line:#414B43;--rust:#E6A18A;--teal:#91CCB9;--amber:#F4B41A}}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);font-variant-numeric:tabular-nums lining-nums}
-main{max-width:720px;margin:0 auto;padding:calc(124px + env(safe-area-inset-top,0px)) 16px calc(96px + env(safe-area-inset-bottom,0px))}
-.brand{font:700 12px ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-left:3px solid var(--rust);padding-left:8px}
-h1{font-family:Georgia,"Times New Roman",serif;font-size:30px;line-height:1.12;margin:14px 0 8px;font-weight:600}
-.sub{color:var(--muted);line-height:1.5;font-size:15px;border-bottom:1px solid var(--line);padding-bottom:14px}
-.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
-label{font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-input,select{width:100%;margin-top:5px;border:1px solid var(--line);border-radius:2px;background:var(--surface);color:var(--text);padding:11px;font:inherit}
-.tabs{display:flex;gap:18px;margin:10px 0;border-bottom:1px solid var(--line);overflow-x:auto}
-.tab{border:0;background:transparent;color:var(--muted);padding:10px 0;font:600 13px inherit;cursor:pointer;white-space:nowrap}
-.tab.active{color:var(--text);box-shadow:inset 0 -2px var(--rust)}
-.card{background:transparent;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;padding:14px 0;margin-top:12px}
-.row{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
-.name{font-size:16px;font-weight:650}
-.muted{color:var(--muted);line-height:1.5;font-size:13px}
-.price{font:700 20px ui-monospace,Menlo,monospace;color:var(--text);white-space:nowrap}
-.badge{display:inline-block;border:0;padding:2px 0;margin:6px 10px 0 0;color:var(--muted);font:600 11px ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.05em}
-.down{color:var(--rust)} .up{color:var(--teal)}
-button.action{border:1px solid var(--rust);border-radius:2px;background:transparent;color:var(--rust);font-weight:700;padding:9px 12px;cursor:pointer;font:inherit}
-button.ghost{border:0;border-radius:0;background:transparent;color:var(--muted);font-weight:650;padding:9px 6px;cursor:pointer;font:inherit}
-.actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-a{color:var(--rust)}
-#status{font:500 12px ui-monospace,Menlo,monospace;padding:10px 0;border-bottom:1px solid var(--line)}
-@media(max-width:560px){.controls{grid-template-columns:1fr}h1{font-size:27px}}
+:root{color-scheme:dark;--bg:#0B0E11;--card:#161B20;--card2:#1D242B;--line:#262F37;--text:#F4F6F8;--muted:#8B96A3;--accent:#B7F04A;--down:#FF6B5E;--up:#3DDC97}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);font-variant-numeric:tabular-nums}
+main{max-width:480px;margin:0 auto;padding:calc(112px + env(safe-area-inset-top,0px)) 14px calc(110px + env(safe-area-inset-bottom,0px))}
+.brand{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:26px;line-height:1.15;margin:8px 0 6px;letter-spacing:-.02em}
+.sub{color:var(--muted);line-height:1.45;font-size:14px;margin:0 0 14px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+label{font-size:11px;font-weight:700;color:var(--muted)}
+input,select{width:100%;margin-top:4px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--text);padding:12px;font:inherit;min-height:44px}
+.tabs{display:flex;gap:8px;margin:12px -14px;padding:0 14px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:10px 14px;font-weight:700;cursor:pointer;min-height:40px}
+.tab.active{background:var(--accent);color:#101408;border-color:var(--accent)}
+#list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:10px}
+#list .card{margin-top:0;min-height:190px;display:flex;flex-direction:column}
+.row{display:flex;flex-direction:column;gap:6px}
+.name{font-size:15px;font-weight:750;line-height:1.25}
+.muted{color:var(--muted);line-height:1.45;font-size:12px}
+.price{font-size:22px;font-weight:850;letter-spacing:-.02em;white-space:nowrap}
+.badge{display:inline-block;background:var(--card2);border-radius:999px;padding:4px 8px;margin:6px 4px 0 0;color:var(--muted);font-size:11px;font-weight:700}
+.down{color:var(--down)} .up{color:var(--up)}
+button.action{border:0;border-radius:999px;background:var(--accent);color:#101408;font-weight:800;padding:11px 14px;cursor:pointer;font:inherit;min-height:44px}
+button.ghost{border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--text);font-weight:700;padding:11px 12px;cursor:pointer;font:inherit;min-height:44px}
+.actions{display:flex;gap:8px;margin-top:auto;padding-top:12px;flex-wrap:wrap}
+a{color:var(--accent)}
+#status{font-size:12px;color:var(--muted);padding:8px 2px}
+@media(max-width:360px){#list{grid-template-columns:1fr 1fr;gap:8px}.price{font-size:19px}}
 </style>
 </head>
 <body>
 <main>
   <div class="brand">The $0 Builder</div>
-  <h1>Коллекции Telegram Gifts</h1>
-  <p class="sub">Реестр floor, продаж и объёма по 139 коллекциям. Аналитический сигнал, не рекомендация к покупке.</p>
+  <h1>Gift Deal Radar</h1>
+  <p class="sub">Floor, продажи и объём 139 коллекций. Аналитический сигнал, не рекомендация к покупке.</p>
   <div id="stats" class="controls"></div>
   <div class="tabs" id="chips"><button class="tab active" data-chip="all">Все</button><button class="tab" data-chip="dip">Снижение floor</button><button class="tab" data-chip="active">Есть продажи</button><button class="tab" data-chip="cheap">Низкий floor</button></div>
 
