@@ -43,18 +43,18 @@ a{color:var(--accent)}
 <main>
   <div class="brand">The $0 Builder</div>
   <h1>Gift Deal Radar</h1>
-  <p class="sub">Floor, продажи и объём 139 коллекций. Аналитический сигнал, не рекомендация к покупке.</p>
+  <p class="sub">Мин. цена, продажи и оборот 139 серий подарков. Аналитический сигнал, не рекомендация к покупке.</p>
   <div class="topbar"><button class="iconbtn" id="filterBtn" aria-label="Фильтры">≡</button><input id="search" type="search" placeholder="Поиск коллекции"><button class="langbtn" id="langBtn">RU</button></div><div id="stats" class="controls"></div>
-  <div class="tabs" id="chips"><button class="tab active" data-chip="all">Все</button><button class="tab" data-chip="dip">Снижение floor</button><button class="tab" data-chip="active">Есть продажи</button><button class="tab" data-chip="cheap">Низкий floor</button></div>
+  <div class="tabs" id="chips"><button class="tab active" data-chip="all">Все</button><button class="tab" data-chip="dip">Цена снизилась</button><button class="tab" data-chip="active">Есть продажи</button><button class="tab" data-chip="cheap">Дешёвые</button></div>
 
   <div class="controls filters" id="filters">
-    <label>Макс. floor, TON<input id="budget" type="number" min="0" step="0.1" value="20"></label>
+    <label>Макс. мин. цена, TON<input id="budget" type="number" min="0" step="0.1" value="20"></label>
     <label>Мин. продаж 24ч<input id="minSales" type="number" min="0" step="10" value="0"></label>
     <select id="lang" hidden><option value="ru" selected>Русский</option><option value="en">English</option></select>
     <label>Сортировка<select id="sort">
-      <option value="deal">Сначала Radar Score</option>
-      <option value="drop24">Сильнейшее падение 24ч</option>
-      <option value="drop7">Сильнейшее падение 7д</option>
+      <option value="deal">Сначала активные</option>
+      <option value="drop24">Сильнее подешевели за сутки</option>
+      <option value="drop7">Сильнее подешевели за неделю</option>
       <option value="sales">Больше продаж 24ч</option>
       <option value="floor">Сначала дешёвые</option>
     </select></label>
@@ -62,15 +62,15 @@ a{color:var(--accent)}
 
   <div class="tabs">
     <button class="tab active" data-view="deals">Обзор</button>
-    <button class="tab" data-view="watch">Мой список</button>
+    <button class="tab" data-view="watch">Закладки</button>
     <button class="tab" data-view="about">О проекте</button>
   </div>
 
-  <div class="card"><div class="name">Как читать радар</div><p class="muted">Floor — самая низкая опубликованная цена в снимке. Продажи и объём показывают активность. Radar Score — приоритет изучения, не сигнал покупать. Список сохраняется на этом устройстве.</p></div>
+  <div class="card"><div class="name">Как читать радар</div><p class="muted">Мин. цена — самая низкая цена, за которую сейчас продают 1 подарок серии. Продажи и оборот показывают активность. Индекс активности — не совет покупать.</p></div>
   <div id="status" class="muted">Loading collection data…</div>
   <section id="list"></section>
 
-  <div class="card"><div class="name" id="alertTitle">Want floor-drop alerts?</div><p class="muted" id="alertText">Open the bot and keep this Mini App in Telegram. Instant watchlist alerts are the next build step; free radar stays public.</p><details style="margin-top:12px"><summary style="cursor:pointer;font-weight:800">Почему этот результат?</summary><p class="muted">Radar Score учитывает снижение floor за 24ч/7д, продажи, объём, относительный floor и число предложений. Это приоритет изучения, не вероятность прибыли.</p></details><div class="actions"><a href="https://t.me/TheGiftDealRadarBot"><button class="action" type="button">Open @TheGiftDealRadarBot</button></a></div></div>
+  <div class="card"><div class="name" id="alertTitle">Want floor-drop alerts?</div><p class="muted" id="alertText">Open the bot and keep this Mini App in Telegram. Instant watchlist alerts are the next build step; free radar stays public.</p><details style="margin-top:12px"><summary style="cursor:pointer;font-weight:800">Что означают цифры?</summary><p class="muted">Индекс активности учитывает изменение мин. цены, продажи и оборот. Это не вероятность прибыли и не совет покупать.</p></details><div class="actions"><a href="https://t.me/TheGiftDealRadarBot"><button class="action" type="button">Open @TheGiftDealRadarBot</button></a></div></div>
 
   <div class="card">
     <p class="muted">Data: public Ygift snapshot, refreshed hourly. Prices are estimates from observed listings and sales, not offers to buy or sell and not financial advice. Check the marketplace before trading.</p>
@@ -144,18 +144,18 @@ a{color:var(--accent)}
       const watched = state.watch.has(keyOf(c)); const prev=JSON.parse(localStorage.getItem('gdr_prev_floors')||'{}'); const prevFloor=prev[name]; const delta=prevFloor?((floorTon(c)-prevFloor)/prevFloor*100):null;
       const pascal=name.replace(/[^a-zA-Z0-9 ]/g,'').split(' ').map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join('');
       return `<article class="card"><div class="art"><img loading="lazy" alt="" src="https://ygift.app/assets/gifts/${pascal}_Classic.webp?w=256" onerror="this.remove()"><span>${esc(name.slice(0,1))}</span></div>
-        <div class="row"><div><div class="name">${esc(name)}</div><div class="muted">Самый низкий ask: ${esc(venueOf(c))}</div></div><div class="price">${floorTon(c).toFixed(2)} TON</div></div>
+        <div class="row"><div><div class="name">${esc(name)}</div><div class="muted">Площадка: ${esc(venueOf(c))}</div></div><div class="price">${floorTon(c).toFixed(2)} TON</div></div>
         <div>
           <span class="badge">${score(c)}/100 ${scoreLabel(score(c))}</span>
           <span class="badge ${change24(c) < 0 ? 'down' : 'up'}">24h ${fmtPct(change24(c))}</span>
           <span class="badge ${change7(c) < 0 ? 'down' : 'up'}">7d ${fmtPct(change7(c))}</span>
-          <span class="badge">${sales24(c)} продаж / 24ч</span>
-          <span class="badge">${volume24(c).toFixed(1)} TON объём</span>
+          <span class="badge">${sales24(c)} продаж за сутки</span>
+          <span class="badge">${volume24(c).toFixed(1)} TON оборот</span>
           ${floorUsd(c) ? `<span class="badge">$${floorUsd(c).toFixed(2)}</span>` : ''}${delta!==null?`<span class="badge">с прошлого визита ${fmtPct(delta)}</span>`:''}
-          <span class="badge">${change24(c) < -3 ? 'Floor снижается' : sales24(c) > 500 ? 'Высокая ликвидность' : floorTon(c) < 10 ? 'Дешёвый вход' : 'Watch'}</span>
+          <span class="badge">${change24(c) < -3 ? 'Цена снижается' : sales24(c) > 500 ? 'Много продаж' : floorTon(c) < 10 ? 'Низкая цена' : 'Watch'}</span>
         </div>
         <div class="actions">
-          <button class="ghost" data-watch="${esc(keyOf(c))}">${watched ? 'Watching' : 'Watch'}</button>
+          <button class="ghost" data-watch="${esc(keyOf(c))}">${watched ? 'В закладках' : 'В закладки'}</button>
           <button class="action" data-share="${esc(keyOf(c))}">Поделиться</button>
         </div>
       </article>`;
@@ -197,7 +197,7 @@ a{color:var(--accent)}
     .catch(() => fetch('https://ygift.app/api/public/snapshot').then(r => { if (!r.ok) throw new Error('Data request failed'); return r.json(); }))
     .then(data => {
       state.collections = data.collections || []; { const byName={}; state.collections.forEach(c=>byName[nameOf(c)]=keyOf(c)); state.watch=new Set([...state.watch].map(k=>byName[k]||k)); saveWatch(); } try{ const floors={}; state.collections.forEach(c=>floors[nameOf(c)]=floorTon(c)); const old=localStorage.getItem('gdr_cur_floors'); if(old) localStorage.setItem('gdr_prev_floors',old); localStorage.setItem('gdr_cur_floors',JSON.stringify(floors)); localStorage.setItem('gdr_snapshot_v3', JSON.stringify({savedAt:Date.now(),data}));}catch(e){}
-      status.textContent = `Snapshot: ${state.collections.length} collections${data.as_of ? ', as of ' + data.as_of : ''}. Source: Gift Deal Radar API (Ygift data).`; const dropped=state.collections.filter(c=>change24(c)<0).length; const active=state.collections.filter(c=>sales24(c)>0).length; document.getElementById('stats').innerHTML=`<button class="card" data-stat="dip" style="text-align:left;color:inherit;cursor:pointer"><div class="name">${dropped}</div><div class="muted">floor снижается / 24ч</div></button><button class="card" data-stat="active" style="text-align:left;color:inherit;cursor:pointer"><div class="name">${active}</div><div class="muted">с продажами / 24ч</div></button>`; document.querySelectorAll('[data-stat]').forEach(b=>b.addEventListener('click',()=>{state.chip=b.dataset.stat;document.querySelectorAll('[data-chip]').forEach(x=>x.classList.toggle('active',x.dataset.chip===state.chip));render();}));
+      status.textContent = `Snapshot: ${state.collections.length} collections${data.as_of ? ', as of ' + data.as_of : ''}. Source: Gift Deal Radar API (Ygift data).`; const dropped=state.collections.filter(c=>change24(c)<0).length; const active=state.collections.filter(c=>sales24(c)>0).length; document.getElementById('stats').innerHTML=`<button class="card" data-stat="dip" style="text-align:left;color:inherit;cursor:pointer"><div class="name">${dropped}</div><div class="muted">серий подешевели за сутки</div></button><button class="card" data-stat="active" style="text-align:left;color:inherit;cursor:pointer"><div class="name">${active}</div><div class="muted">серий с продажами</div></button>`; document.querySelectorAll('[data-stat]').forEach(b=>b.addEventListener('click',()=>{state.chip=b.dataset.stat;document.querySelectorAll('[data-chip]').forEach(x=>x.classList.toggle('active',x.dataset.chip===state.chip));render();}));
       render(); loadServerWatch();
     })
     .catch(() => {
