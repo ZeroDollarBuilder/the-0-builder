@@ -7,3 +7,4 @@ No invented results. If revenue is $0, the log says $0.
 ## Logs
 
 - [Launch day — 2026-12-24](2026-12-24-launch-day.md)
+- [Day 2 — 2026-12-25](2026-12-25-day-2.md)
