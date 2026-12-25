@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gift Deal Radar — The $0 Builder</title>
+<meta name="description" content="Telegram gift deals: floor drops, liquid collections and watchlist alerts inside Telegram.">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root { color-scheme: dark; --bg:#07110d; --card:#0d1f16; --line:#1f4d33; --text:#eef7f1; --muted:#a7b8ad; --accent:#35d07f; --warn:#ffd166; --bad:#ff6b6b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; background:radial-gradient(800px 460px at 15% -10%, #14452c 0, transparent 60%), var(--bg); color:var(--text); }
+  main { max-width:760px; margin:0 auto; padding:calc(124px + env(safe-area-inset-top, 0px)) 18px calc(96px + env(safe-area-inset-bottom, 0px)); }
+  .brand { color:var(--accent); font-weight:900; letter-spacing:.13em; text-transform:uppercase; font-size:12px; }
+  h1 { font-size:44px; line-height:1.02; margin:12px 0; }
+  .sub { color:var(--muted); line-height:1.55; font-size:17px; }
+  .controls { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:22px 0 6px; }
+  label { font-weight:800; font-size:13px; color:var(--muted); }
+  input, select { width:100%; margin-top:6px; border:1px solid var(--line); border-radius:12px; background:#08150f; color:var(--text); padding:12px; font:inherit; }
+  .tabs { display:flex; gap:8px; margin:18px 0; }
+  .tab { flex:1; border:1px solid var(--line); background:rgba(13,31,22,.7); color:var(--muted); border-radius:999px; padding:11px 8px; font-weight:800; cursor:pointer; }
+  .tab.active { background:var(--accent); color:#04120a; border-color:var(--accent); }
+  .card { background:rgba(13,31,22,.92); border:1px solid var(--line); border-radius:20px; padding:18px; margin-top:12px; }
+  .row { display:flex; justify-content:space-between; gap:14px; align-items:flex-start; }
+  .name { font-size:20px; font-weight:900; }
+  .muted { color:var(--muted); line-height:1.5; }
+  .price { font-size:24px; font-weight:900; color:var(--accent); white-space:nowrap; }
+  .badge { display:inline-block; border:1px solid var(--line); border-radius:999px; padding:4px 9px; margin:8px 6px 0 0; color:var(--muted); font-size:13px; font-weight:700; }
+  .down { color:var(--accent); } .up { color:var(--warn); }
+  button.action { border:0; border-radius:999px; background:var(--accent); color:#04120a; font-weight:900; padding:10px 14px; cursor:pointer; font:inherit; }
+  button.ghost { border:1px solid var(--line); border-radius:999px; background:transparent; color:var(--text); font-weight:800; padding:10px 14px; cursor:pointer; font:inherit; }
+  .actions { display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; }
+  a { color:var(--accent); }
+  @media (max-width:560px){ .controls{grid-template-columns:1fr;} h1{font-size:38px;} }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">The $0 Builder</div>
+  <h1>Радар сделок подарков</h1>
+  <p class="sub">Что происходит с коллекциями? Floor, продажи и изменения рынка в одном месте. Аналитический сигнал, не рекомендация к покупке.</p>
+  <div id="stats" class="controls"></div>
+  <div class="tabs" id="chips"><button class="tab active" data-chip="all">Все</button><button class="tab" data-chip="dip">Снижение floor</button><button class="tab" data-chip="active">Есть продажи</button><button class="tab" data-chip="cheap">Низкий floor</button></div>
+
+  <div class="controls">
+    <label>Макс. floor, TON<input id="budget" type="number" min="0" step="0.1" value="20"></label>
+    <label>Поиск коллекции<input id="search" type="search" placeholder="Pepe, Snake, Ramen…"></label>
+    <label>Мин. продаж 24ч<input id="minSales" type="number" min="0" step="10" value="0"></label>
+    <label>Язык<select id="lang"><option value="ru" selected>Русский</option><option value="en">English</option></select></label>
+    <label>Сортировка<select id="sort">
+      <option value="deal">Сначала Radar Score</option>
+      <option value="drop24">Сильнейшее падение 24ч</option>
+      <option value="drop7">Сильнейшее падение 7д</option>
+      <option value="sales">Больше продаж 24ч</option>
+      <option value="floor">Сначала дешёвые</option>
+    </select></label>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-view="deals">Обзор</button>
+    <button class="tab" data-view="watch">Мой список</button>
+    <button class="tab" data-view="about">О проекте</button>
+  </div>
+
+  <div class="card"><div class="name">Как читать радар</div><p class="muted">Floor — самая низкая опубликованная цена в снимке. Продажи и объём показывают активность. Radar Score — приоритет изучения, не сигнал покупать. Список сохраняется на этом устройстве.</p></div>
+  <div id="status" class="muted">Loading collection data…</div>
+  <section id="list"></section>
+
+  <div class="card"><div class="name" id="alertTitle">Want floor-drop alerts?</div><p class="muted" id="alertText">Open the bot and keep this Mini App in Telegram. Instant watchlist alerts are the next build step; free radar stays public.</p><details style="margin-top:12px"><summary style="cursor:pointer;font-weight:800">Почему этот результат?</summary><p class="muted">Radar Score учитывает снижение floor за 24ч/7д, продажи, объём, относительный floor и число предложений. Это приоритет изучения, не вероятность прибыли.</p></details><div class="actions"><a href="https://t.me/TheGiftDealRadarBot"><button class="action" type="button">Open @TheGiftDealRadarBot</button></a></div></div>
+
+  <div class="card">
+    <p class="muted">Data: public Ygift snapshot, refreshed hourly. Prices are estimates from observed listings and sales, not offers to buy or sell and not financial advice. Check the marketplace before trading.</p>
+    <p class="muted">Built by <a href="https://x.com/The0Builder">The $0 Builder</a>: one human + one AI agent starting from $0.</p>
+  </div>
+</main>
+<script>
+  const tg = window.Telegram && window.Telegram.WebApp;
+  if (tg) { tg.ready(); tg.expand(); try { if (tg.isVersionAtLeast && tg.isVersionAtLeast('8.0') && tg.requestFullscreen) tg.requestFullscreen(); } catch(e) {} try { if (tg.isVersionAtLeast && tg.isVersionAtLeast('7.7') && tg.disableVerticalSwipes) tg.disableVerticalSwipes(); } catch(e) {} const inset = (tg.contentSafeAreaInset && tg.contentSafeAreaInset.top) || (tg.safeAreaInset && tg.safeAreaInset.top) || 0; document.querySelector('main').style.paddingTop = `${Math.max(124, inset + 84)}px`; }
+  const state = { collections: [], view: 'deals', chip: 'all', watch: new Set(safeWatch()) };
+  const list = document.getElementById('list');
+  const status = document.getElementById('status');
+  const budget = document.getElementById('budget');
+  const sort = document.getElementById('sort');
+  const search = document.getElementById('search');
+  const minSales = document.getElementById('minSales');
+  const lang = document.getElementById('lang');
+
+  function num(v){ if(v===null||v===undefined||v==='') return 0; const n=Number(v); return Number.isFinite(n)?n:0; }
+  function esc(v){ return String(v??'').replace(/[&<>"']/g, ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
+  function safeWatch(){ try{ const v=JSON.parse(localStorage.getItem('giftRadarWatch')||'[]'); return Array.isArray(v)?v.filter(x=>typeof x==='string'):[]; }catch(e){ return []; } }
+  function floorTon(c){ return num(c.price?.ton || c.floor_ton || c.lowest_ask_ton || c.ask_ton || c.floor?.ton || c.price_ton); }
+  function floorUsd(c){ return num(c.price?.usd || c.floor_usd || c.lowest_ask_usd || c.ask_usd || c.floor?.usd || c.price_usd); }
+  function change24(c){ return num(c.change_24h_percent ?? c.change_24h ?? c.ask_change_24h ?? c.change24h); }
+  function change7(c){ return num(c.change_7d_percent ?? c.change_7d ?? c.ask_change_7d ?? c.change7d); }
+  function sales24(c){ return num(c.sales_24h || c.sales24h); }
+  function volume24(c){ return num(c.volume_24h_ton || c.volume_ton_24h || c.volume_24h); }
+  function nameOf(c){ return c.name || c.collection || c.title || c.slug || 'Gift collection'; }
+  function keyOf(c){ return c.slug || c.id || c.collection_key || nameOf(c); }
+  const API='https://gift-deal-radar-api.abdrakhmanashayev.workers.dev';
+  function apiHeaders(){ return {'Content-Type':'application/json','X-Telegram-Init-Data':(tg&&tg.initData)||''}; }
+  async function syncWatch(action,key){ if(!(tg&&tg.initData)) return; try{ await fetch(API+'/api/watchlist',{method:'POST',headers:apiHeaders(),body:JSON.stringify({action,collection_key:key})}); }catch(e){} }
+  async function loadServerWatch(){ if(!(tg&&tg.initData)) return; try{ const r=await fetch(API+'/api/watchlist',{headers:apiHeaders()}); if(!r.ok) return; const d=await r.json(); const server=new Set((d.watchlist||[]).map(x=>x.collection_key)); const localOnly=[...state.watch].filter(k=>!server.has(k)); state.watch=new Set([...server,...localOnly]); saveWatch(); render(); for(const k of localOnly) syncWatch('add',k); }catch(e){} }
+  function venueOf(c){ return c.lowest_ask_market || c.floor_venue || c.lowest_ask_venue || c.venue || 'market'; }
+  function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
+  function score(c){
+    const D = 0.7*clamp(-change24(c)/12,0,1) + 0.3*clamp(-change7(c)/30,0,1);
+    const L = clamp((Math.log10(sales24(c)+1)/3.3)*0.55 + (Math.log10(volume24(c)+1)/4.3)*0.45,0,1);
+    const E = floorTon(c) > 0 ? clamp(1 - Math.log10(floorTon(c)+1)/2,0,1) : 0;
+    const C = clamp(Math.log(1+num(c.telegram_listings))/Math.log(251),0,1);
+    const R = 12*clamp((-change7(c)-20)/30,0,1);
+    return Math.round(clamp(100*(0.36*D+0.34*L+0.22*E+0.08*C)-R,0,100));
+  }
+  function scoreLabel(v){ return v>=75?'Высокий приоритет изучения':v>=55?'Стоит следить':v>=35?'Смешанные сигналы':'Низкий приоритет изучения'; }
+  function saveWatch(){ try{ localStorage.setItem('giftRadarWatch', JSON.stringify([...state.watch])); }catch(e){ status.textContent='Could not save watchlist on this device.'; } }
+  function fmtPct(v){ return `${v > 0 ? '+' : ''}${v.toFixed(1)}%`; }
+
+  function render(){
+    const q = (search.value || '').trim().toLowerCase();
+    let rows = state.collections.filter(c => floorTon(c) > 0 && floorTon(c) <= (Number(budget.value) || Infinity) && sales24(c) >= (Number(minSales.value) || 0) && (!q || nameOf(c).toLowerCase().includes(q)) && (state.chip==='all' || (state.chip==='dip' && change24(c)<0) || (state.chip==='active' && sales24(c)>0) || (state.chip==='cheap' && floorTon(c)<=10)));
+    if (state.view === 'watch') rows = rows.filter(c => state.watch.has(keyOf(c)));
+    if (state.view === 'about') {
+      list.innerHTML = `<div class="card"><div class="name">How it works</div><p class="muted">Radar ranks collections by floor drop, 24h sales liquidity and cheap entry price. Watchlist is saved on this device. Instant Telegram alerts and paid Stars filters come next, after the bot is connected.</p><p class="muted">Free tier: delayed public snapshot. Paid tier later: instant alerts, model/backdrop filters, below-floor listings and portfolio tracking.</p></div>`;
+      return;
+    }
+    const mode = sort.value;
+    rows.sort((a,b) => {
+      if (mode === 'drop24') return change24(a) - change24(b);
+      if (mode === 'drop7') return change7(a) - change7(b);
+      if (mode === 'sales') return sales24(b) - sales24(a);
+      if (mode === 'floor') return floorTon(a) - floorTon(b);
+      return score(b) - score(a);
+    });
+    rows = rows.slice(0, 30);
+    if (!rows.length) {
+      list.innerHTML = `<div class="card"><div class="name">No deals in this filter.</div><p class="muted">Raise the max floor or add collections to your watchlist.</p></div>`;
+      return;
+    }
+    list.innerHTML = rows.map(c => {
+      const name = nameOf(c);
+      const watched = state.watch.has(keyOf(c)); const prev=JSON.parse(localStorage.getItem('gdr_prev_floors')||'{}'); const prevFloor=prev[name]; const delta=prevFloor?((floorTon(c)-prevFloor)/prevFloor*100):null;
+      return `<article class="card">
+        <div class="row"><div><div class="name">${esc(name)}</div><div class="muted">Самый низкий ask: ${esc(venueOf(c))}</div></div><div class="price">${floorTon(c).toFixed(2)} TON</div></div>
+        <div>
+          <span class="badge">${score(c)}/100 ${scoreLabel(score(c))}</span>
+          <span class="badge ${change24(c) < 0 ? 'down' : 'up'}">24h ${fmtPct(change24(c))}</span>
+          <span class="badge ${change7(c) < 0 ? 'down' : 'up'}">7d ${fmtPct(change7(c))}</span>
+          <span class="badge">${sales24(c)} продаж / 24ч</span>
+          <span class="badge">${volume24(c).toFixed(1)} TON объём</span>
+          ${floorUsd(c) ? `<span class="badge">$${floorUsd(c).toFixed(2)}</span>` : ''}${delta!==null?`<span class="badge">с прошлого визита ${fmtPct(delta)}</span>`:''}
+          <span class="badge">${change24(c) < -3 ? 'Floor снижается' : sales24(c) > 500 ? 'Высокая ликвидность' : floorTon(c) < 10 ? 'Дешёвый вход' : 'Watch'}</span>
+        </div>
+        <div class="actions">
+          <button class="ghost" data-watch="${esc(keyOf(c))}">${watched ? 'Watching' : 'Watch'}</button>
+          <button class="action" data-share="${esc(keyOf(c))}">Поделиться</button>
+        </div>
+      </article>`;
+    }).join('');
+    list.querySelectorAll('[data-watch]').forEach(btn => btn.addEventListener('click', () => {
+      const key = btn.dataset.watch;
+      const adding = !state.watch.has(key);
+      adding ? state.watch.add(key) : state.watch.delete(key);
+      saveWatch(); render(); syncWatch(adding ? 'add' : 'remove', key);
+      if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
+    }));
+    list.querySelectorAll('[data-share]').forEach(btn => btn.addEventListener('click', () => {
+      const c = state.collections.find(x => keyOf(x) === btn.dataset.share);
+      const text = `${nameOf(c)}: floor ${floorTon(c).toFixed(2)} TON, 24h ${fmtPct(change24(c))}, ${sales24(c)} sales. Found with Gift Deal Radar.`;
+      const url = 'https://zerodollarbuilder.github.io/the-0-builder/telegram.html';
+      if (tg && tg.openTelegramLink) tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`);
+      else if (navigator.share) navigator.share({ title: 'Gift Deal Radar', text, url });
+      else navigator.clipboard && navigator.clipboard.writeText(`${text} ${url}`);
+    }));
+  }
+
+  document.querySelectorAll('[data-view]').forEach(btn => btn.addEventListener('click', () => { document.querySelectorAll('[data-view]').forEach(b => b.classList.remove('active')); btn.classList.add('active'); state.view = btn.dataset.view; render(); }));
+  document.querySelectorAll('[data-chip]').forEach(btn => btn.addEventListener('click', () => { document.querySelectorAll('[data-chip]').forEach(b => b.classList.remove('active')); btn.classList.add('active'); state.chip = btn.dataset.chip; render(); }));
+  budget.addEventListener('input', render);
+  sort.addEventListener('change', render);
+  search.addEventListener('input', render);
+  minSales.addEventListener('input', render);
+  lang.addEventListener('change', () => {
+    const ru = lang.value === 'ru';
+    document.querySelector('h1').textContent = ru ? 'Радар сделок подарков' : 'Gift Deal Radar';
+    document.querySelector('.sub').textContent = ru ? 'Падения floor и ликвидные коллекции Telegram Gifts. Бесплатные данные, без инвентаря и фейковых обещаний.' : 'Telegram gift floor drops and liquid collections, ranked for deal hunters. Free data, no inventory, no fake promises.';
+    document.getElementById('alertTitle').textContent = ru ? 'Нужны алерты о падениях floor?' : 'Want floor-drop alerts?';
+    document.getElementById('alertText').textContent = ru ? 'Открой бота и держи Mini App в Telegram. Мгновенные алерты по watchlist — следующий шаг; бесплатный радар останется публичным.' : 'Open the bot and keep this Mini App in Telegram. Instant watchlist alerts are the next build step; free radar stays public.';
+    render();
+  });
+
+  fetch(API + '/api/snapshot')
+    .then(r => { if (!r.ok) throw new Error('API request failed'); return r.json(); })
+    .catch(() => fetch('https://ygift.app/api/public/snapshot').then(r => { if (!r.ok) throw new Error('Data request failed'); return r.json(); }))
+    .then(data => {
+      state.collections = data.collections || []; { const byName={}; state.collections.forEach(c=>byName[nameOf(c)]=keyOf(c)); state.watch=new Set([...state.watch].map(k=>byName[k]||k)); saveWatch(); } try{ const floors={}; state.collections.forEach(c=>floors[nameOf(c)]=floorTon(c)); const old=localStorage.getItem('gdr_cur_floors'); if(old) localStorage.setItem('gdr_prev_floors',old); localStorage.setItem('gdr_cur_floors',JSON.stringify(floors)); localStorage.setItem('gdr_snapshot_v3', JSON.stringify({savedAt:Date.now(),data}));}catch(e){}
+      status.textContent = `Snapshot: ${state.collections.length} collections${data.as_of ? ', as of ' + data.as_of : ''}. Source: Gift Deal Radar API (Ygift data).`; const dropped=state.collections.filter(c=>change24(c)<0).length; const active=state.collections.filter(c=>sales24(c)>0).length; document.getElementById('stats').innerHTML=`<button class="card" data-stat="dip" style="text-align:left;color:inherit;cursor:pointer"><div class="name">${dropped}</div><div class="muted">floor снижается / 24ч</div></button><button class="card" data-stat="active" style="text-align:left;color:inherit;cursor:pointer"><div class="name">${active}</div><div class="muted">с продажами / 24ч</div></button>`; document.querySelectorAll('[data-stat]').forEach(b=>b.addEventListener('click',()=>{state.chip=b.dataset.stat;document.querySelectorAll('[data-chip]').forEach(x=>x.classList.toggle('active',x.dataset.chip===state.chip));render();}));
+      render(); loadServerWatch();
+    })
+    .catch(() => {
+      try{ const cached=JSON.parse(localStorage.getItem('gdr_snapshot_v3')||'null'); if(cached&&cached.data&&cached.data.collections){ state.collections=cached.data.collections; status.textContent='Showing last saved snapshot. Verify prices on the marketplace.'; render(); return; } }catch(e){} status.textContent='Could not refresh market data. Try again in a minute.'; state.collections=[];
+      render();
+    });
+</script>
+</body>
+</html>
