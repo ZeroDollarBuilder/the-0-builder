@@ -1,134 +1,478 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Бурение скважин в пригороде Астаны — Косшы, Коянды, Талапкер | Подбор подрядчика</title>
-<meta name="description" content="Рассчитайте ориентировочную цену скважины на воду в Косшы, Коянды и Талапкере. Честный подбор подрядчика, без фейковой компании.">
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ВОДА ПОД ЗЕМЛЁЙ — скважины в Косшы, Коянды, Талапкере | Подбор подрядчика</title>
+<meta name="description" content="Геологический разрез цены скважины в пригороде Астаны. Калькулятор глубины и честный подбор буровой бригады: Косшы, Коянды, Талапкер. Мы не бурим сами.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#07130c;color:#e8f5e9;line-height:1.5}
-.wrap{max-width:960px;margin:0 auto;padding:20px}
-header{padding:48px 0 24px}h1{font-size:clamp(28px,6vw,48px);line-height:1.1;margin:0 0 12px}
-.sub{color:#a5d6a7;font-size:18px;max-width:700px}
-.badge{display:inline-block;background:#1b5e20;color:#c8e6c9;padding:6px 12px;border-radius:999px;font-size:13px;margin-bottom:16px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:720px){.grid{grid-template-columns:1fr}}
-.card{background:#0d2417;border:1px solid #1b5e20;border-radius:16px;padding:20px;margin:16px 0}
-label{display:block;margin:14px 0 6px;font-weight:600}
-input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #2e7d32;background:#07130c;color:#fff;font-size:16px}
-button{width:100%;padding:14px;border:0;border-radius:12px;background:#00c853;color:#04150a;font-weight:800;font-size:16px;cursor:pointer;margin-top:16px}
-button.secondary{background:#1b5e20;color:#e8f5e9}
-.price{font-size:32px;font-weight:900;color:#69f0ae}
-.small{color:#a5d6a7;font-size:14px}
-.villages{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:720px){.villages{grid-template-columns:1fr}}
-details{border-top:1px solid #1b5e20;padding:14px 0}summary{cursor:pointer;font-weight:700}
-footer{color:#81c784;font-size:13px;padding:32px 0}
-a{color:#69f0ae}
-</style></head><body><div class="wrap">
-<header>
-<span class="badge">Подбор подрядчика · не фейковая буровая компания</span>
-<h1>Скважина на воду в пригороде Астаны</h1>
-<p class="sub">Косшы, Коянды и Талапкер: рассчитайте ориентировочную глубину и цену, оставьте заявку — подберём буровую бригаду под ваш участок. Честно: мы не бурим сами, а соединяем вас с подрядчиком.</p>
-</header>
+:root{
+  --bone:#EDE4D0; --paper:#F4EDDC; --ink:#141711; --clay:#C05A2E; --ochre:#D9A441;
+  --water:#176B74; --deep:#0A2226; --sand:#D8C39A; --line:rgba(20,23,17,.22);
+  --display:'Unbounded',system-ui,sans-serif; --body:'Manrope',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bone);color:var(--ink);font-family:var(--body);line-height:1.5;overflow-x:hidden}
+::selection{background:var(--water);color:var(--paper)}
+/* grain */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* depth ruler — scroll = drilling */
+.ruler{position:fixed;left:0;top:0;bottom:0;width:54px;z-index:50;border-right:1px solid var(--line);
+  background:linear-gradient(180deg,var(--paper),var(--sand) 30%,var(--clay) 62%,var(--deep));display:flex;flex-direction:column;align-items:center;padding:14px 0}
+.ruler .cap{writing-mode:vertical-rl;font-family:var(--mono);font-size:10px;letter-spacing:.35em;text-transform:uppercase}
+.ruler .track{flex:1;width:1px;background:rgba(20,23,17,.35);margin:14px 0;position:relative}
+.ruler .bit{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);width:11px;height:11px;background:var(--paper);border:2px solid var(--ink);border-radius:50%}
+.ruler .now{font-family:var(--mono);font-size:11px;font-weight:700;background:var(--ink);color:var(--paper);padding:3px 5px}
+main{margin-left:54px}
+@media(max-width:760px){.ruler{display:none}main{margin-left:0}}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,56px)}
+/* header */
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.logo{font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:.04em}
+.logo i{font-style:normal;color:var(--water)}
+nav{display:flex;gap:22px}
+nav a{color:var(--ink);text-decoration:none;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+nav a:hover{color:var(--clay)}
+@media(max-width:760px){nav a:not(:last-child){display:none}}
+/* hero */
+.hero{padding:clamp(36px,6vw,84px) 0 0;position:relative}
+.hero .coords{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:rgba(20,23,17,.65)}
+h1{font-family:var(--display);font-weight:800;line-height:.94;letter-spacing:-.01em;text-transform:uppercase;
+  font-size:clamp(44px,10.5vw,148px);margin:26px 0 8px}
+h1 .row{display:block;overflow:hidden}
+h1 .row span{display:inline-block;animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+h1 .row:nth-child(2) span{animation-delay:.12s;color:transparent;-webkit-text-stroke:2px var(--ink)}
+h1 .row:nth-child(3) span{animation-delay:.24s;color:var(--water)}
+@keyframes rise{from{transform:translateY(110%)}to{transform:none}}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,72px);align-items:end;padding:28px 0 44px}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
+.lede{font-size:clamp(18px,2.2vw,23px);font-weight:500;max-width:34em}
+.lede b{background:linear-gradient(transparent 62%,rgba(217,164,65,.65) 62%)}
+.honest{border-left:3px solid var(--clay);padding-left:16px;font-size:15px;color:rgba(20,23,17,.78)}
+.honest strong{color:var(--clay);text-transform:uppercase;font-family:var(--mono);font-size:11px;letter-spacing:.2em;display:block;margin-bottom:6px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-block;text-decoration:none;font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+  padding:16px 24px;border:1.5px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer;transition:.25s}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn:hover{background:var(--water);border-color:var(--water);color:#fff;transform:translateY(-2px)}
+/* strata cross-section */
+.section-diagram{border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
+.strata{display:grid;grid-template-columns:150px 1fr 190px;min-height:340px}
+@media(max-width:760px){.strata{grid-template-columns:86px 1fr 104px;min-height:300px}}
+.layer-labels{display:flex;flex-direction:column}
+.layer-labels div{flex:var(--f);display:flex;align-items:center;padding:6px 12px;border-bottom:1px dashed var(--line);font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.bands{display:flex;flex-direction:column;position:relative}
+.band{flex:var(--f);border-bottom:1px solid rgba(20,23,17,.18);position:relative;overflow:hidden}
+.b1{background:repeating-linear-gradient(0deg,#E4D3AC 0 7px,#DCC794 7px 14px)}
+.b2{background:repeating-linear-gradient(45deg,#C98A52 0 10px,#BE7C45 10px 20px)}
+.b3{background:repeating-linear-gradient(90deg,#9A6A44 0 16px,#8A5C38 16px 32px)}
+.b4{background:repeating-linear-gradient(0deg,#5C5A4E 0 5px,#4E4C41 5px 10px)}
+.b5{background:linear-gradient(180deg,#1B7A85,#0A3A42)}
+.b5::after{content:"ВОДОНОСНЫЙ ГОРИЗОНТ";position:absolute;inset:auto 0 14px;text-align:center;color:rgba(244,237,220,.85);
+  font-family:var(--mono);font-size:10px;letter-spacing:.4em}
+.drill{position:absolute;top:0;bottom:0;left:50%;width:3px;background:var(--ink);transform:translateX(-50%);z-index:2}
+.drill::before{content:"";position:absolute;top:-2px;left:50%;transform:translateX(-50%);border:9px solid transparent;border-top:14px solid var(--clay)}
+.drill-bit{position:absolute;left:50%;transform:translate(-50%,-50%);width:20px;height:20px;border-radius:50%;
+  background:var(--paper);border:3px solid var(--ink);z-index:3;transition:top .35s cubic-bezier(.2,.8,.2,1)}
+.drill-bit::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--water)}
+.depth-read{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:18px;border-left:1px solid var(--line)}
+.depth-read .big{font-family:var(--display);font-weight:800;font-size:clamp(30px,4.5vw,52px);line-height:1}
+.depth-read .big small{font-size:.42em;color:var(--clay)}
+/* marquee */
+.marquee{overflow:hidden;background:var(--ink);color:var(--paper);padding:12px 0;white-space:nowrap}
+.marquee div{display:inline-block;animation:slide 26s linear infinite;font-family:var(--mono);font-size:12px;letter-spacing:.3em;text-transform:uppercase}
+@keyframes slide{to{transform:translateX(-50%)}}
+/* villages as survey points */
+section.block{padding:clamp(52px,8vw,110px) 0}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:38px}
+.sec-head .no{font-family:var(--mono);color:var(--clay);font-size:12px;letter-spacing:.25em}
+h2{font-family:var(--display);font-weight:600;text-transform:uppercase;font-size:clamp(26px,4.6vw,52px);line-height:1.05}
+.points{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--ink)}
+@media(max-width:860px){.points{grid-template-columns:1fr}}
+.point{padding:30px;text-align:left;background:transparent;border:0;border-right:1px solid var(--line);cursor:pointer;font-family:var(--body);color:var(--ink);transition:.25s;position:relative}
+.point:last-child{border-right:0}
+@media(max-width:860px){.point{border-right:0;border-bottom:1px solid var(--line)}.point:last-child{border-bottom:0}}
+.point:hover,.point.active{background:var(--paper)}
+.point.active::after{content:"● ТОЧКА ВЫБРАНА";position:absolute;top:18px;right:20px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--water)}
+.point .coord{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:rgba(20,23,17,.6)}
+.point h3{font-family:var(--display);font-size:clamp(24px,3vw,36px);margin:14px 0 10px;text-transform:uppercase}
+.point p{font-size:15px;color:rgba(20,23,17,.75);max-width:30em}
+.point .depth{margin-top:22px;font-family:var(--mono);font-size:12px;letter-spacing:.15em}
+.point .depth b{font-size:26px;font-family:var(--display);color:var(--clay)}
+/* calculator instrument */
+.instrument{background:var(--deep);color:var(--paper);padding:clamp(52px,8vw,110px) 0;position:relative;overflow:hidden}
+.instrument::before{content:"−40 м";position:absolute;right:-10px;top:8px;font-family:var(--display);font-weight:800;
+  font-size:clamp(90px,18vw,240px);color:transparent;-webkit-text-stroke:1px rgba(244,237,220,.16);pointer-events:none}
+.instrument h2{color:var(--paper)}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);position:relative}
+@media(max-width:860px){.calc-grid{grid-template-columns:1fr}}
+.field{margin-bottom:30px}
+label{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(244,237,220,.65);margin-bottom:12px}
+label output{color:var(--ochre);font-size:15px;letter-spacing:0}
+select,input,textarea{width:100%;padding:15px 16px;font-size:16px;font-family:var(--body);color:var(--paper);
+  background:transparent;border:1px solid rgba(244,237,220,.35);border-radius:0;outline:none}
+select option{color:var(--ink)}
+select:focus,input:focus,textarea:focus{border-color:var(--ochre)}
+input[type=range]{-webkit-appearance:none;appearance:none;height:44px;border:0;padding:0;background:
+  repeating-linear-gradient(90deg,rgba(244,237,220,.4) 0 1px,transparent 1px 10%) center/100% 14px no-repeat}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(244,237,220,.4)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-12px;border-radius:50%;
+  background:var(--ochre);border:3px solid var(--deep);box-shadow:0 0 0 1.5px var(--ochre);cursor:grab}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--ochre);border:3px solid var(--deep)}
+.range-ends{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:rgba(244,237,220,.55)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid rgba(244,237,220,.35)}
+.seg button{background:transparent;border:0;border-right:1px solid rgba(244,237,220,.35);color:rgba(244,237,220,.7);
+  padding:14px 8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;line-height:1.5}
+.seg button:last-child{border-right:0}
+.seg button.active{background:var(--ochre);color:var(--ink);font-weight:700}
+.readout{border:1.5px solid rgba(244,237,220,.5);padding:clamp(24px,4vw,40px);align-self:start;background:rgba(244,237,220,.04)}
+.readout .mono{color:rgba(244,237,220,.6)}
+.price{font-family:var(--display);font-weight:800;font-size:clamp(30px,4.6vw,54px);line-height:1.12;margin:16px 0 6px;color:#fff}
+.price .dash{color:var(--ochre)}
+.per{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--ochre)}
+.note{margin-top:20px;padding-top:18px;border-top:1px dashed rgba(244,237,220,.35);font-size:13.5px;color:rgba(244,237,220,.72)}
+/* process as field log */
+.log{border-top:1.5px solid var(--ink)}
+.log-row{display:grid;grid-template-columns:110px 1fr 1.2fr;gap:24px;padding:28px 0;border-bottom:1px solid var(--line);align-items:baseline}
+@media(max-width:760px){.log-row{grid-template-columns:64px 1fr}.log-row p{grid-column:2}}
+.log-row .step{font-family:var(--display);font-weight:800;font-size:34px;color:transparent;-webkit-text-stroke:1.5px var(--clay)}
+.log-row h3{font-size:20px;font-weight:800}
+.log-row p{color:rgba(20,23,17,.75);font-size:15.5px}
+/* form as заявка */
+.apply{background:var(--paper);border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
+.form-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(28px,5vw,80px)}
+@media(max-width:860px){.form-grid{grid-template-columns:1fr}}
+.stamp{display:inline-block;border:2.5px solid var(--clay);color:var(--clay);padding:10px 16px;transform:rotate(-4deg);
+  font-family:var(--mono);font-size:11px;letter-spacing:.25em;text-transform:uppercase;font-weight:700;margin-top:26px}
+.apply .lede{margin-top:20px}
+form label{color:rgba(20,23,17,.6)}
+form select,form input,form textarea{color:var(--ink);border-color:rgba(20,23,17,.4);background:transparent}
+form select:focus,form input:focus,form textarea:focus{border-color:var(--water)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+form .btn{width:100%;text-align:center;font-size:13px;padding:19px}
+form .btn.ghost{margin-top:10px}
+#status{margin-top:14px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--water);min-height:18px}
+/* faq */
+details{border-bottom:1px solid var(--line);padding:24px 0}
+summary{cursor:pointer;list-style:none;display:flex;gap:20px;align-items:baseline;font-size:clamp(17px,2.4vw,22px);font-weight:800}
+summary::-webkit-details-marker{display:none}
+summary .q{font-family:var(--mono);font-size:11px;color:var(--clay);letter-spacing:.2em}
+summary::after{content:"+";margin-left:auto;font-family:var(--display);color:var(--water)}
+details[open] summary::after{content:"−"}
+details p{padding:14px 0 4px 52px;color:rgba(20,23,17,.78);max-width:46em}
+@media(max-width:560px){details p{padding-left:0}}
+footer{padding:56px 0 40px}
+.foot-big{font-family:var(--display);font-weight:800;text-transform:uppercase;line-height:.95;
+  font-size:clamp(34px,7.5vw,96px);color:transparent;-webkit-text-stroke:1.5px rgba(20,23,17,.55)}
+.foot-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:34px;padding-top:20px;border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(20,23,17,.6)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
 
-<section class="villages">
-<div class="card"><h3>Косшы</h3><p class="small">Растущий город-спутник, частный сектор. Типичная глубина 20–60 м.</p></div>
-<div class="card"><h3>Коянды</h3><p class="small">Не везде есть центральное водоснабжение. Типичная глубина 25–70 м.</p></div>
-<div class="card"><h3>Талапкер</h3><p class="small">Новые участки под ИЖС. Типичная глубина 20–55 м.</p></div>
-</section>
+<aside class="ruler" aria-hidden="true">
+  <span class="cap">Глубина страницы</span>
+  <div class="track"><div class="bit" id="rulerBit"></div></div>
+  <span class="now" id="rulerNow">0 м</span>
+</aside>
 
-<div class="grid">
-<section class="card" id="calc">
-<h2>Калькулятор цены</h2>
-<label>Посёлок</label>
-<select id="village"><option value="Косшы">Косшы</option><option value="Коянды">Коянды</option><option value="Талапкер">Талапкер</option><option value="Другой пригород Астаны">Другой пригород Астаны</option></select>
-<label>Глубина скважины, метров: <span id="depthVal">40</span></label>
-<input type="range" id="depth" min="15" max="100" value="40" step="5">
-<label>Тип скважины</label>
-<select id="type"><option value="1">Под ключ с насосом и обустройством</option><option value="0.7">Только бурение и обсадная труба</option><option value="1.25">Под ключ + кессон / адаптер, автоматика</option></select>
-<label>Сезон</label>
-<select id="season"><option value="1">Обычный сезон</option><option value="0.9">Зима — ниже спрос, возможны скидки бригад</option><option value="1.1">Пик весны/лета</option></select>
-<p class="small">Ориентировочный диапазон по рынку пригорода Астаны:</p>
-<div class="price" id="price">—</div>
-<p class="small" id="perMeter"></p>
-<p class="small">Это оценка, не оферта. Точная цена зависит от грунта, диаметра, труб, насоса и выезда бригады на участок. Рыночный диапазон под ключ: 350 000 – 1 500 000 ₸.</p>
-</section>
+<main>
+<div class="wrap">
+  <header>
+    <div class="logo">ВОДА<i>↓</i>ПОД ЗЕМЛЁЙ</div>
+    <nav>
+      <a href="#points">Точки</a><a href="#calc">Разрез цены</a><a href="#log">Как работает</a><a href="#apply">Заявка</a>
+    </nav>
+  </header>
 
-<section class="card" id="form">
-<h2>Заявка на подбор подрядчика</h2>
-<label>Ваше имя</label><input id="name" placeholder="Например, Айдос" autocomplete="name">
-<label>Телефон / WhatsApp</label><input id="phone" placeholder="+7 ___ ___ __ __" autocomplete="tel" inputmode="tel">
-<label>Посёлок</label>
-<select id="formVillage"><option>Косшы</option><option>Коянды</option><option>Талапкер</option><option>Другой пригород Астаны</option></select>
-<label>Желаемая глубина, м (если знаете)</label><input id="formDepth" type="number" min="10" max="150" placeholder="40">
-<label>Комментарий</label><textarea id="comment" rows="3" placeholder="Участок, есть ли электричество, когда нужно бурить"></textarea>
-<button id="waBtn">Отправить заявку в WhatsApp</button>
-<button class="secondary" id="copyBtn">Скопировать текст заявки</button>
-<p class="small" id="status"></p>
-<p class="small">Нажимая кнопку, вы формируете сообщение. Номер получателя будет подставлен при запуске приёма заявок; сейчас ссылка — placeholder, текст можно скопировать.</p>
-</section>
+  <section class="hero">
+    <div class="coords mono"><span>51.16° N · 71.43° E</span><span>Пригород Астаны</span><span>Глубина до воды: 15–100 м</span></div>
+    <h1>
+      <span class="row"><span>Вода</span></span>
+      <span class="row"><span>под</span></span>
+      <span class="row"><span>землёй</span></span>
+    </h1>
+    <div class="hero-grid">
+      <p class="lede">Под вашим участком в Косшы, Коянды или Талапкере уже течёт вода. Вопрос только в глубине — и в цене. <b>Посчитайте разрез цены до звонка бригаде.</b></p>
+      <div>
+        <p class="honest"><strong>Честно, без легенды</strong>Мы не буровая компания и не притворяемся ею. Это подбор подрядчика: соединяем ваш участок с бригадой, которая реально бурит в вашем посёлке. Договор и оплата — напрямую с ней.</p>
+        <div class="cta-row">
+          <a class="btn solid" href="#calc">Рассчитать глубину и цену</a>
+          <a class="btn" href="#apply">Оставить заявку</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </div>
 
-<section class="card">
-<h2>Как это работает</h2>
-<ol>
-<li>Вы рассчитываете ориентировочную цену и оставляете заявку.</li>
-<li>Мы передаём заявку буровым бригадам, работающим в вашем посёлке.</li>
-<li>Бригада уточняет грунт и глубину, называет точную цену до начала работ.</li>
-<li>Договор и оплата — напрямую с подрядчиком. Проверяйте документы и гарантию на скважину.</li>
-</ol>
-</section>
-
-<section class="card">
-<h2>Частые вопросы</h2>
-<details><summary>Вы сами бурите скважины?</summary><p>Нет. Это сервис подбора подрядчика. Мы не притворяемся буровой компанией и не публикуем фейковые отзывы.</p></details>
-<details><summary>Сколько стоит скважина под ключ?</summary><p>В пригороде Астаны обычно 350 000 – 1 500 000 ₸ в зависимости от глубины, грунта, труб, насоса и обустройства.</p></details>
-<details><summary>Какая глубина нужна?</summary><p>Зависит от водоносного горизонта на участке. Бригада смотрит соседние скважины и геологию; калькулятор даёт только ориентир.</p></details>
-<details><summary>Что входит в «под ключ»?</summary><p>Бурение, обсадная труба, промывка, насос, оголовок/адаптер или кессон, автоматика и запуск воды. Состав фиксируйте в договоре с подрядчиком.</p></details>
-<details><summary>Зимой бурят?</summary><p>Да, многие бригады работают зимой, спрос ниже и цена может быть выгоднее. Уточняйте условия и гарантию.</p></details>
-</section>
-
-<footer>Подбор подрядчика по бурению скважин: Косшы · Коянды · Талапкер · пригород Астаны. Цены ориентировочные, не являются публичной офертой.</footer>
+<!-- geological cross-section, drill follows calculator depth -->
+<div class="section-diagram" aria-hidden="true">
+  <div class="strata">
+    <div class="layer-labels">
+      <div style="--f:1">0 м · Почва</div>
+      <div style="--f:1.6">Глина</div>
+      <div style="--f:1.4">Песок</div>
+      <div style="--f:1.8">Известняк</div>
+      <div style="--f:2.2">Вода</div>
+    </div>
+    <div class="bands">
+      <div class="band b1" style="--f:1"></div>
+      <div class="band b2" style="--f:1.6"></div>
+      <div class="band b3" style="--f:1.4"></div>
+      <div class="band b4" style="--f:1.8"></div>
+      <div class="band b5" style="--f:2.2"></div>
+      <div class="drill"></div>
+      <div class="drill-bit" id="drillBit" style="top:44%"></div>
+    </div>
+    <div class="depth-read">
+      <span class="mono">Текущая глубина расчёта</span>
+      <div class="big"><span id="depthBig">40</span> <small>метров</small></div>
+      <span class="mono" id="layerName">Слой: песок</span>
+    </div>
+  </div>
 </div>
+
+<div class="marquee" aria-hidden="true"><div>Косшы · Коянды · Талапкер · Подбор подрядчика · Без фейковых отзывов · Цена до начала работ ·&nbsp;Косшы · Коянды · Талапкер · Подбор подрядчика · Без фейковых отзывов · Цена до начала работ ·&nbsp;</div></div>
+
+<div class="wrap">
+  <section class="block" id="points">
+    <div class="sec-head reveal"><span class="no">01 / ТОЧКИ БУРЕНИЯ</span><h2>Три посёлка.<br>Три разреза.</h2></div>
+    <div class="points reveal">
+      <button class="point active" data-village="Косшы" data-depth="40">
+        <span class="coord">51.00° N · 71.37° E</span>
+        <h3>Косшы</h3>
+        <p>Растущий город-спутник, частный сектор расширяется быстрее сетей. Скважина здесь — не роскошь, а условие жизни в доме.</p>
+        <div class="depth">ТИПИЧНАЯ ГЛУБИНА<br><b>20–60 м</b></div>
+      </button>
+      <button class="point" data-village="Коянды" data-depth="48">
+        <span class="coord">51.08° N · 71.52° E</span>
+        <h3>Коянды</h3>
+        <p>Центральное водоснабжение есть не везде, а людей живёт в разы больше официальной цифры. Вода из земли решает вопрос полностью.</p>
+        <div class="depth">ТИПИЧНАЯ ГЛУБИНА<br><b>25–70 м</b></div>
+      </button>
+      <button class="point" data-village="Талапкер" data-depth="38">
+        <span class="coord">51.06° N · 71.30° E</span>
+        <h3>Талапкер</h3>
+        <p>Новые участки под ИЖС: дом строится, а вода нужна уже на этапе стройки. Бригады заходят сюда регулярно.</p>
+        <div class="depth">ТИПИЧНАЯ ГЛУБИНА<br><b>20–55 м</b></div>
+      </button>
+    </div>
+    <p class="mono" style="margin-top:16px;color:rgba(20,23,17,.55)">Нажмите точку — калькулятор подставит посёлок и типичную глубину</p>
+  </section>
+</div>
+
+<section class="instrument" id="calc">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="no" style="color:var(--ochre)">02 / РАЗРЕЗ ЦЕНЫ</span><h2>Сколько стоит<br>дойти до воды</h2></div>
+    <div class="calc-grid">
+      <div class="reveal">
+        <div class="field">
+          <label for="village">Посёлок</label>
+          <select id="village">
+            <option>Косшы</option><option>Коянды</option><option>Талапкер</option>
+            <option>Другой пригород Астаны</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="depth">Глубина скважины — <output id="depthVal">40 м</output></label>
+          <input type="range" id="depth" min="15" max="100" step="5" value="40">
+          <div class="range-ends"><span>15 м · мелко</span><span>100 м · глубоко</span></div>
+        </div>
+        <div class="field">
+          <label>Комплектация</label>
+          <div class="seg" id="typeSeg" role="group" aria-label="Тип скважины">
+            <button type="button" data-v="0.7">Только<br>бурение</button>
+            <button type="button" data-v="1" class="active">Под ключ<br>с насосом</button>
+            <button type="button" data-v="1.25">Под ключ<br>+ кессон</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="season">Сезон</label>
+          <select id="season">
+            <option value="1">Обычный сезон</option>
+            <option value="0.9">Зима — спрос ниже, бригады сговорчивее</option>
+            <option value="1.1">Пик весны и лета</option>
+          </select>
+        </div>
+      </div>
+      <div class="readout reveal" aria-live="polite">
+        <span class="mono">Ориентировочный диапазон · <span id="readVillage">Косшы</span></span>
+        <div class="price" id="price">—</div>
+        <div class="per" id="perMeter"></div>
+        <p class="note">Это оценка по рыночному диапазону пригорода Астаны (350 000 – 1 500 000 ₸ под ключ), а не оферта. Точную цену бригада называет до начала работ — после грунта, диаметра труб и насоса. Если цена «внезапно выросла» в процессе — это повод остановиться.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="block" id="log">
+    <div class="sec-head reveal"><span class="no">03 / ПОЛЕВОЙ ЖУРНАЛ</span><h2>Как это работает</h2></div>
+    <div class="log reveal">
+      <div class="log-row"><span class="step">01</span><h3>Вы считаете разрез</h3><p>Глубина и диапазон цены выше — чтобы разговаривать с бригадой на равных, а не вслепую.</p></div>
+      <div class="log-row"><span class="step">02</span><h3>Заявка уходит бригадам</h3><p>Передаём её буровым бригадам, которые работают в вашем посёлке, а не «по всему Казахстану».</p></div>
+      <div class="log-row"><span class="step">03</span><h3>Точная цена — до бурения</h3><p>Бригада смотрит соседние скважины и геологию участка и фиксирует цену до начала работ.</p></div>
+      <div class="log-row"><span class="step">04</span><h3>Договор напрямую</h3><p>Оплата и гарантия — между вами и подрядчиком. Проверяйте документы и гарантийный срок на скважину.</p></div>
+    </div>
+  </section>
+</div>
+
+<section class="apply" id="apply">
+  <div class="wrap block" style="padding-top:clamp(52px,8vw,110px);padding-bottom:clamp(52px,8vw,110px)">
+    <div class="form-grid">
+      <div class="reveal">
+        <div class="sec-head" style="margin-bottom:0"><span class="no">04 / ЗАЯВКА</span></div>
+        <h2 style="margin-top:14px">Заявка<br>на подбор<br>подрядчика</h2>
+        <p class="lede">Заполните поля — соберём готовый текст заявки с вашим расчётом. Отправка в WhatsApp или копирование в один клик.</p>
+        <span class="stamp">Не бурим сами · Соединяем с бригадой</span>
+      </div>
+      <form class="reveal" id="leadForm" novalidate>
+        <div class="two">
+          <div class="field"><label for="name">Ваше имя</label><input id="name" placeholder="Например, Айдос" autocomplete="name"></div>
+          <div class="field"><label for="phone">Телефон / WhatsApp</label><input id="phone" placeholder="+7 ___ ___ __ __" autocomplete="tel" inputmode="tel"></div>
+        </div>
+        <div class="two">
+          <div class="field"><label for="formVillage">Посёлок</label>
+            <select id="formVillage"><option>Косшы</option><option>Коянды</option><option>Талапкер</option><option>Другой пригород Астаны</option></select></div>
+          <div class="field"><label for="formDepth">Глубина, м (если знаете)</label><input id="formDepth" type="number" min="10" max="150" placeholder="40"></div>
+        </div>
+        <div class="field"><label for="comment">Комментарий</label>
+          <textarea id="comment" rows="3" placeholder="Участок, есть ли электричество, когда нужно бурить"></textarea></div>
+        <button class="btn solid" type="button" id="waBtn">Отправить заявку в WhatsApp</button>
+        <button class="btn ghost" type="button" id="copyBtn">Скопировать текст заявки</button>
+        <p id="status"></p>
+        <p style="font-size:13px;color:rgba(20,23,17,.6);margin-top:8px">Номер приёма заявок подставляется при запуске; пока ссылка — placeholder, текст заявки формируется полностью и копируется.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="block">
+    <div class="sec-head reveal"><span class="no">05 / ВОПРОСЫ С УЧАСТКА</span><h2>Спрашивают<br>до бурения</h2></div>
+    <div class="reveal">
+      <details><summary><span class="q">Q.01</span>Вы сами бурите скважины?</summary>
+        <p>Нет. Это сервис подбора подрядчика. Мы не притворяемся буровой компанией, не публикуем фейковые отзывы и не рисуем себе «15 лет опыта».</p></details>
+      <details><summary><span class="q">Q.02</span>Сколько стоит скважина под ключ?</summary>
+        <p>В пригороде Астаны обычно 350 000 – 1 500 000 ₸. Разброс — это глубина, грунт, трубы, насос и обустройство. Калькулятор выше показывает ваш диапазон.</p></details>
+      <details><summary><span class="q">Q.03</span>Какая глубина нужна именно мне?</summary>
+        <p>Зависит от водоносного горизонта под участком. Бригада ориентируется на соседние скважины и геологию; калькулятор даёт стартовую оценку, а не диагноз.</p></details>
+      <details><summary><span class="q">Q.04</span>Что входит в «под ключ»?</summary>
+        <p>Бурение, обсадная труба, промывка, насос, оголовок или кессон, автоматика и запуск воды. Состав и гарантию фиксируйте в договоре с подрядчиком до оплаты.</p></details>
+      <details><summary><span class="q">Q.05</span>Зимой бурят?</summary>
+        <p>Да, многие бригады работают круглый год. Зимой спрос ниже — цена и сроки часто выгоднее, чем в весенний пик.</p></details>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-big">Вода уже<br>под вами</div>
+    <div class="foot-meta">
+      <span>Косшы · Коянды · Талапкер</span>
+      <span>Подбор подрядчика, не буровая компания</span>
+      <span>Цены ориентировочные, не публичная оферта</span>
+    </div>
+  </footer>
+</div>
+</main>
+
 <script>
 const WHATSAPP_NUMBER = ""; // placeholder: подставить номер приёма заявок, например 77000000000
-const fmt = n => Math.round(n/10000)*10000;
-const money = n => fmt(n).toLocaleString("ru-RU") + " ₸";
+const $ = id => document.getElementById(id);
+const round10k = n => Math.round(n / 10000) * 10000;
+const money = n => round10k(n).toLocaleString("ru-RU") + " ₸";
+let typeK = 1;
+
+const LAYERS = [[22,"почва"],[38,"глина"],[52,"песок"],[72,"известняк"],[101,"водоносный горизонт"]];
+function layerFor(d){ for (const [max,name] of LAYERS) if (d < max) return name; return "водоносный горизонт"; }
+
 function calc(){
-  const depth = +document.getElementById("depth").value;
-  const type = +document.getElementById("type").value;
-  const season = +document.getElementById("season").value;
-  document.getElementById("depthVal").textContent = depth;
-  // Базовая ставка за метр с обустройством, диапазон рынка 350k-1.5M
-  const basePerMeter = 14000;
-  let mid = depth * basePerMeter * type * season;
+  const depth = +$("depth").value;
+  const season = +$("season").value;
+  const village = $("village").value;
+  $("depthVal").textContent = depth + " м";
+  $("depthBig").textContent = depth;
+  $("layerName").textContent = "Слой: " + layerFor(depth);
+  $("drillBit").style.top = (8 + (depth - 15) / 85 * 84) + "%";
+  let mid = depth * 14000 * typeK * season;
   mid = Math.max(350000, Math.min(1500000, mid));
-  const low = Math.max(350000, mid*0.85), high = Math.min(1500000, mid*1.2);
-  document.getElementById("price").textContent = money(low) + " – " + money(high);
-  document.getElementById("perMeter").textContent = "Глубина " + depth + " м · ориентир " + money(mid/depth) + " за метр в выбранной комплектации.";
-  document.getElementById("formVillage").value = document.getElementById("village").value;
-  document.getElementById("formDepth").value = depth;
-  return {low, high, mid, depth};
+  const low = Math.max(350000, mid * 0.85), high = Math.min(1500000, mid * 1.2);
+  $("price").innerHTML = money(low) + ' <span class="dash">—</span> ' + money(high);
+  $("perMeter").textContent = "≈ " + money(mid / depth) + " за метр · глубина " + depth + " м";
+  $("readVillage").textContent = village;
+  $("formVillage").value = village;
+  $("formDepth").value = depth;
+  return { low, high, depth, village };
 }
-["depth","type","season","village"].forEach(id=>document.getElementById(id).addEventListener("input",calc));
-calc();
+["depth","season","village"].forEach(id => $(id).addEventListener("input", calc));
+
+$("typeSeg").addEventListener("click", e => {
+  const btn = e.target.closest("button"); if (!btn) return;
+  document.querySelectorAll("#typeSeg button").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active"); typeK = +btn.dataset.v; calc();
+});
+
+document.querySelectorAll(".point").forEach(p => p.addEventListener("click", () => {
+  document.querySelectorAll(".point").forEach(x => x.classList.remove("active"));
+  p.classList.add("active");
+  $("village").value = p.dataset.village;
+  $("depth").value = p.dataset.depth;
+  calc();
+  document.getElementById("calc").scrollIntoView({ behavior: "smooth" });
+}));
+
 function leadText(){
   const r = calc();
-  const name=document.getElementById("name").value.trim();
-  const phone=document.getElementById("phone").value.trim();
-  const village=document.getElementById("formVillage").value;
-  const depth=document.getElementById("formDepth").value || r.depth;
-  const comment=document.getElementById("comment").value.trim();
+  const name = $("name").value.trim(), phone = $("phone").value.trim();
+  const comment = $("comment").value.trim();
   return "Заявка на подбор подрядчика: бурение скважины\n" +
-    "Имя: " + (name||"—") + "\nТелефон: " + (phone||"—") + "\nПосёлок: " + village +
-    "\nГлубина: ~" + depth + " м\nОриентир калькулятора: " + money(r.low) + " – " + money(r.high) +
+    "Имя: " + (name || "—") + "\nТелефон: " + (phone || "—") +
+    "\nПосёлок: " + $("formVillage").value +
+    "\nГлубина: ~" + ($("formDepth").value || r.depth) + " м" +
+    "\nОриентир калькулятора: " + money(r.low) + " – " + money(r.high) +
     (comment ? "\nКомментарий: " + comment : "");
 }
-document.getElementById("waBtn").addEventListener("click",()=>{
-  const text=encodeURIComponent(leadText());
-  const url = WHATSAPP_NUMBER ? "https://wa.me/"+WHATSAPP_NUMBER+"?text="+text : "https://wa.me/?text="+text;
-  window.open(url,"_blank");
-  document.getElementById("status").textContent = WHATSAPP_NUMBER ? "Открыли WhatsApp с готовой заявкой." : "Placeholder: номер приёма заявок ещё не подставлен, текст заявки сформирован.";
+$("waBtn").addEventListener("click", () => {
+  const text = encodeURIComponent(leadText());
+  window.open(WHATSAPP_NUMBER ? "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + text
+                               : "https://wa.me/?text=" + text, "_blank");
+  $("status").textContent = WHATSAPP_NUMBER
+    ? "Открыли WhatsApp с готовой заявкой."
+    : "Placeholder: номер приёма заявок ещё не подставлен, текст заявки сформирован.";
 });
-document.getElementById("copyBtn").addEventListener("click",async()=>{
-  const t=leadText();
-  try{ await navigator.clipboard.writeText(t); document.getElementById("status").textContent="Заявка скопирована."; }
-  catch(e){ const ta=document.createElement("textarea"); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); document.getElementById("status").textContent="Заявка скопирована."; }
+$("copyBtn").addEventListener("click", async () => {
+  const t = leadText();
+  try { await navigator.clipboard.writeText(t); }
+  catch (e) {
+    const ta = document.createElement("textarea"); ta.value = t;
+    document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+  }
+  $("status").textContent = "Заявка скопирована.";
 });
-</script></body></html>
+
+/* scroll = drilling: ruler bit descends 0 → 100 м */
+const bit = $("rulerBit"), now = $("rulerNow");
+addEventListener("scroll", () => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  const k = max > 0 ? Math.min(1, scrollY / max) : 0;
+  if (bit) bit.style.top = (k * 100) + "%";
+  if (now) now.textContent = Math.round(k * 100) + " м";
+}, { passive: true });
+
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+}), { threshold: .12 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+calc();
+</script>
+</body>
+</html>
