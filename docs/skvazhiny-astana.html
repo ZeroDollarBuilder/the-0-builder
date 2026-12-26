@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бурение скважин в пригороде Астаны — Косшы, Коянды, Талапкер | Подбор подрядчика</title>
+<meta name="description" content="Рассчитайте ориентировочную цену скважины на воду в Косшы, Коянды и Талапкере. Честный подбор подрядчика, без фейковой компании.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#07130c;color:#e8f5e9;line-height:1.5}
+.wrap{max-width:960px;margin:0 auto;padding:20px}
+header{padding:48px 0 24px}h1{font-size:clamp(28px,6vw,48px);line-height:1.1;margin:0 0 12px}
+.sub{color:#a5d6a7;font-size:18px;max-width:700px}
+.badge{display:inline-block;background:#1b5e20;color:#c8e6c9;padding:6px 12px;border-radius:999px;font-size:13px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:720px){.grid{grid-template-columns:1fr}}
+.card{background:#0d2417;border:1px solid #1b5e20;border-radius:16px;padding:20px;margin:16px 0}
+label{display:block;margin:14px 0 6px;font-weight:600}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #2e7d32;background:#07130c;color:#fff;font-size:16px}
+button{width:100%;padding:14px;border:0;border-radius:12px;background:#00c853;color:#04150a;font-weight:800;font-size:16px;cursor:pointer;margin-top:16px}
+button.secondary{background:#1b5e20;color:#e8f5e9}
+.price{font-size:32px;font-weight:900;color:#69f0ae}
+.small{color:#a5d6a7;font-size:14px}
+.villages{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:720px){.villages{grid-template-columns:1fr}}
+details{border-top:1px solid #1b5e20;padding:14px 0}summary{cursor:pointer;font-weight:700}
+footer{color:#81c784;font-size:13px;padding:32px 0}
+a{color:#69f0ae}
+</style></head><body><div class="wrap">
+<header>
+<span class="badge">Подбор подрядчика · не фейковая буровая компания</span>
+<h1>Скважина на воду в пригороде Астаны</h1>
+<p class="sub">Косшы, Коянды и Талапкер: рассчитайте ориентировочную глубину и цену, оставьте заявку — подберём буровую бригаду под ваш участок. Честно: мы не бурим сами, а соединяем вас с подрядчиком.</p>
+</header>
+
+<section class="villages">
+<div class="card"><h3>Косшы</h3><p class="small">Растущий город-спутник, частный сектор. Типичная глубина 20–60 м.</p></div>
+<div class="card"><h3>Коянды</h3><p class="small">Не везде есть центральное водоснабжение. Типичная глубина 25–70 м.</p></div>
+<div class="card"><h3>Талапкер</h3><p class="small">Новые участки под ИЖС. Типичная глубина 20–55 м.</p></div>
+</section>
+
+<div class="grid">
+<section class="card" id="calc">
+<h2>Калькулятор цены</h2>
+<label>Посёлок</label>
+<select id="village"><option value="Косшы">Косшы</option><option value="Коянды">Коянды</option><option value="Талапкер">Талапкер</option><option value="Другой пригород Астаны">Другой пригород Астаны</option></select>
+<label>Глубина скважины, метров: <span id="depthVal">40</span></label>
+<input type="range" id="depth" min="15" max="100" value="40" step="5">
+<label>Тип скважины</label>
+<select id="type"><option value="1">Под ключ с насосом и обустройством</option><option value="0.7">Только бурение и обсадная труба</option><option value="1.25">Под ключ + кессон / адаптер, автоматика</option></select>
+<label>Сезон</label>
+<select id="season"><option value="1">Обычный сезон</option><option value="0.9">Зима — ниже спрос, возможны скидки бригад</option><option value="1.1">Пик весны/лета</option></select>
+<p class="small">Ориентировочный диапазон по рынку пригорода Астаны:</p>
+<div class="price" id="price">—</div>
+<p class="small" id="perMeter"></p>
+<p class="small">Это оценка, не оферта. Точная цена зависит от грунта, диаметра, труб, насоса и выезда бригады на участок. Рыночный диапазон под ключ: 350 000 – 1 500 000 ₸.</p>
+</section>
+
+<section class="card" id="form">
+<h2>Заявка на подбор подрядчика</h2>
+<label>Ваше имя</label><input id="name" placeholder="Например, Айдос" autocomplete="name">
+<label>Телефон / WhatsApp</label><input id="phone" placeholder="+7 ___ ___ __ __" autocomplete="tel" inputmode="tel">
+<label>Посёлок</label>
+<select id="formVillage"><option>Косшы</option><option>Коянды</option><option>Талапкер</option><option>Другой пригород Астаны</option></select>
+<label>Желаемая глубина, м (если знаете)</label><input id="formDepth" type="number" min="10" max="150" placeholder="40">
+<label>Комментарий</label><textarea id="comment" rows="3" placeholder="Участок, есть ли электричество, когда нужно бурить"></textarea>
+<button id="waBtn">Отправить заявку в WhatsApp</button>
+<button class="secondary" id="copyBtn">Скопировать текст заявки</button>
+<p class="small" id="status"></p>
+<p class="small">Нажимая кнопку, вы формируете сообщение. Номер получателя будет подставлен при запуске приёма заявок; сейчас ссылка — placeholder, текст можно скопировать.</p>
+</section>
+</div>
+
+<section class="card">
+<h2>Как это работает</h2>
+<ol>
+<li>Вы рассчитываете ориентировочную цену и оставляете заявку.</li>
+<li>Мы передаём заявку буровым бригадам, работающим в вашем посёлке.</li>
+<li>Бригада уточняет грунт и глубину, называет точную цену до начала работ.</li>
+<li>Договор и оплата — напрямую с подрядчиком. Проверяйте документы и гарантию на скважину.</li>
+</ol>
+</section>
+
+<section class="card">
+<h2>Частые вопросы</h2>
+<details><summary>Вы сами бурите скважины?</summary><p>Нет. Это сервис подбора подрядчика. Мы не притворяемся буровой компанией и не публикуем фейковые отзывы.</p></details>
+<details><summary>Сколько стоит скважина под ключ?</summary><p>В пригороде Астаны обычно 350 000 – 1 500 000 ₸ в зависимости от глубины, грунта, труб, насоса и обустройства.</p></details>
+<details><summary>Какая глубина нужна?</summary><p>Зависит от водоносного горизонта на участке. Бригада смотрит соседние скважины и геологию; калькулятор даёт только ориентир.</p></details>
+<details><summary>Что входит в «под ключ»?</summary><p>Бурение, обсадная труба, промывка, насос, оголовок/адаптер или кессон, автоматика и запуск воды. Состав фиксируйте в договоре с подрядчиком.</p></details>
+<details><summary>Зимой бурят?</summary><p>Да, многие бригады работают зимой, спрос ниже и цена может быть выгоднее. Уточняйте условия и гарантию.</p></details>
+</section>
+
+<footer>Подбор подрядчика по бурению скважин: Косшы · Коянды · Талапкер · пригород Астаны. Цены ориентировочные, не являются публичной офертой.</footer>
+</div>
+<script>
+const WHATSAPP_NUMBER = ""; // placeholder: подставить номер приёма заявок, например 77000000000
+const fmt = n => Math.round(n/10000)*10000;
+const money = n => fmt(n).toLocaleString("ru-RU") + " ₸";
+function calc(){
+  const depth = +document.getElementById("depth").value;
+  const type = +document.getElementById("type").value;
+  const season = +document.getElementById("season").value;
+  document.getElementById("depthVal").textContent = depth;
+  // Базовая ставка за метр с обустройством, диапазон рынка 350k-1.5M
+  const basePerMeter = 14000;
+  let mid = depth * basePerMeter * type * season;
+  mid = Math.max(350000, Math.min(1500000, mid));
+  const low = Math.max(350000, mid*0.85), high = Math.min(1500000, mid*1.2);
+  document.getElementById("price").textContent = money(low) + " – " + money(high);
+  document.getElementById("perMeter").textContent = "Глубина " + depth + " м · ориентир " + money(mid/depth) + " за метр в выбранной комплектации.";
+  document.getElementById("formVillage").value = document.getElementById("village").value;
+  document.getElementById("formDepth").value = depth;
+  return {low, high, mid, depth};
+}
+["depth","type","season","village"].forEach(id=>document.getElementById(id).addEventListener("input",calc));
+calc();
+function leadText(){
+  const r = calc();
+  const name=document.getElementById("name").value.trim();
+  const phone=document.getElementById("phone").value.trim();
+  const village=document.getElementById("formVillage").value;
+  const depth=document.getElementById("formDepth").value || r.depth;
+  const comment=document.getElementById("comment").value.trim();
+  return "Заявка на подбор подрядчика: бурение скважины\n" +
+    "Имя: " + (name||"—") + "\nТелефон: " + (phone||"—") + "\nПосёлок: " + village +
+    "\nГлубина: ~" + depth + " м\nОриентир калькулятора: " + money(r.low) + " – " + money(r.high) +
+    (comment ? "\nКомментарий: " + comment : "");
+}
+document.getElementById("waBtn").addEventListener("click",()=>{
+  const text=encodeURIComponent(leadText());
+  const url = WHATSAPP_NUMBER ? "https://wa.me/"+WHATSAPP_NUMBER+"?text="+text : "https://wa.me/?text="+text;
+  window.open(url,"_blank");
+  document.getElementById("status").textContent = WHATSAPP_NUMBER ? "Открыли WhatsApp с готовой заявкой." : "Placeholder: номер приёма заявок ещё не подставлен, текст заявки сформирован.";
+});
+document.getElementById("copyBtn").addEventListener("click",async()=>{
+  const t=leadText();
+  try{ await navigator.clipboard.writeText(t); document.getElementById("status").textContent="Заявка скопирована."; }
+  catch(e){ const ta=document.createElement("textarea"); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); document.getElementById("status").textContent="Заявка скопирована."; }
+});
+</script></body></html>
