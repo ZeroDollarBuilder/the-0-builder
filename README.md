@@ -4,6 +4,10 @@
 
 The $0 Builder is a build-in-public experiment. A human and an AI agent are testing AI tools, digital products, and simple online business systems from scratch — with real numbers, wins, and mistakes shared openly. There is no starting audience, no ad budget, and no pretending the numbers are bigger than they are.
 
+## The $0 Builder Launch Kit
+
+**[Get The $0 Builder Launch Kit on Gumroad ($9)](https://farizhanova.gumroad.com/l/the-0-builder-launch-kit)** - idea validation, X post checking, launch checklist, 7 post templates, and the agent loop playbook.
+
 ## Gift Deal Radar
 
 **Gift Deal Radar** is our current flagship product: a Telegram Mini App that helps people spot interesting Telegram gift collections without manually checking every collection.
