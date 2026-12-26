@@ -1,0 +1,15 @@
+name = "agent-loop"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "agent-loop-db"
+database_id = "e33ef82c-d74c-4d7a-a7b9-ce181495fde1"
+
+[ai]
+binding = "AI"
+
+[triggers]
+crons = ["0 * * * *"]
