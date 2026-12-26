@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>X Post Scorer Pro — Score your post before you publish</title>
+<meta name="description" content="Paste a draft X post. Get a score out of 100, seven concrete checks, and the exact fixes — based on the official X algorithm playbook. Free, runs in your browser.">
+<meta property="og:title" content="X Post Scorer Pro — The $0 Builder">
+<meta property="og:description" content="Paste a draft. Get a score /100 and the exact fixes before you post.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<style>
+  :root{color-scheme:dark;--bg:#07110d;--card:#0d1f16;--card2:#0a1a12;--line:#1f4d33;--text:#eef7f1;--muted:#a7b8ad;--accent:#35d07f;--accent2:#b7f04a;--warn:#f5c451;--fail:#ff7a7a}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(900px 500px at 20% -10%,#123b26 0,transparent 60%),var(--bg);color:var(--text);line-height:1.55}
+  main{max-width:900px;margin:0 auto;padding:28px 18px 72px}
+  nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .brand{color:var(--accent);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+  .navlinks a{color:var(--muted);text-decoration:none;margin-left:16px;font-size:15px}
+  .navlinks a:hover{color:var(--text)}
+  h1{font-size:clamp(34px,7vw,62px);line-height:1.03;margin:34px 0 14px}
+  h1 .hl{color:var(--accent2)}
+  .sub{color:var(--muted);font-size:18px;max-width:680px;margin:0}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+  .btn{display:inline-block;background:var(--accent);color:#04140b;font-weight:800;padding:13px 22px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;font:inherit;font-size:16px;min-height:48px}
+  .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+  .btn:active{transform:translateY(1px)}
+  .proof{display:flex;gap:22px;flex-wrap:wrap;margin-top:26px;color:var(--muted);font-size:14px}
+  .proof b{color:var(--text);font-size:20px;display:block}
+  .card{background:rgba(13,31,22,.9);border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:26px;box-shadow:0 20px 60px rgba(0,0,0,.28)}
+  h2{font-size:28px;margin:0 0 8px}
+  .muted{color:var(--muted)}
+  label{display:block;font-weight:700;margin-bottom:8px}
+  textarea{width:100%;min-height:140px;resize:vertical;border:1px solid var(--line);border-radius:12px;background:#08150f;color:var(--text);padding:12px 14px;font:inherit;font-size:max(16px,1rem);line-height:1.5}
+  textarea::placeholder{font-size:14px;color:#6f8577}
+  textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .meta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:14px;margin-top:8px;flex-wrap:wrap}
+  .meta .over{color:var(--fail);font-weight:700}
+  .examples{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .chip{background:var(--card2);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:9px 14px;cursor:pointer;font:inherit;font-size:14px;min-height:44px}
+  .chip:hover{color:var(--text);border-color:var(--accent)}
+  .score-wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:6px}
+  .ring{--p:0;width:118px;height:118px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),#173626 0)}
+  .ring-in{width:92px;height:92px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center}
+  .ring b{font-size:32px;line-height:1}
+  .ring small{color:var(--muted);font-size:12px}
+  .verdict{font-size:20px;font-weight:800;margin:0 0 4px}
+  .check{display:flex;gap:12px;padding:13px 0;border-top:1px solid #163324}
+  .check:first-of-type{border-top:0}
+  .badge{flex:0 0 auto;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;margin-top:2px}
+  .pass{background:rgba(53,208,127,.16);color:var(--accent)}
+  .warn{background:rgba(245,196,81,.16);color:var(--warn)}
+  .fail{background:rgba(255,122,122,.16);color:var(--fail)}
+  .check b{display:block}
+  .check p{margin:2px 0 0;color:var(--muted);font-size:15px}
+  .fix{color:var(--accent2)!important}
+  .hist-item{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 0;border-top:1px solid #163324;cursor:pointer;background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left;color:var(--text);font:inherit;min-height:44px}
+  .hist-item:first-of-type{border-top:0}
+  .hist-item span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:14px}
+  .hist-score{font-weight:800;color:var(--accent);flex:0 0 auto}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+  @media(max-width:640px){.grid{grid-template-columns:1fr}.navlinks{display:none}}
+  .plan{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .plan.pro{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+  .price{font-size:40px;font-weight:800;margin:8px 0}
+  .price small{font-size:15px;color:var(--muted);font-weight:400}
+  .plan ul{margin:14px 0 20px;padding-left:20px;color:var(--muted)}
+  .plan li{margin:7px 0}
+  .plan .btn{width:100%;text-align:center}
+  .tag{display:inline-block;background:rgba(183,240,74,.14);color:var(--accent2);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+  details{border-top:1px solid #163324;padding:14px 0}
+  details:first-of-type{border-top:0}
+  summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+  details p{color:var(--muted);margin:6px 0 0}
+  footer{margin-top:44px;color:var(--muted);font-size:14px;text-align:center}
+  footer a{color:var(--accent)}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<main>
+  <nav>
+    <div class="brand">The $0 Builder</div>
+    <div class="navlinks">
+      <a href="#tool">Tool</a><a href="#history">History</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+    </div>
+  </nav>
+
+  <h1>Score your X post <span class="hl">before</span> you publish it.</h1>
+  <p class="sub">Paste a draft. Get a score out of 100, seven concrete checks, and the exact fix for each one — built from our review of the official X algorithm. No account, no upload: everything runs in your browser.</p>
+  <div class="cta-row">
+    <a class="btn" href="#tool">Score my post — free</a>
+    <a class="btn ghost" href="#pricing">See Pro</a>
+  </div>
+  <div class="proof">
+    <div><b>7</b>algorithm checks</div>
+    <div><b>/100</b>clear score</div>
+    <div><b>0</b>data leaves your browser</div>
+    <div><b>Day 3</b>built in public from $0</div>
+  </div>
+
+  <section class="card" id="tool">
+    <h2>X Post Scorer</h2>
+    <p class="muted">Write it like you'd post it. The score updates as you type.</p>
+    <label for="draft">Your draft post</label>
+    <textarea id="draft" placeholder="Day 3: our AI agents shipped their first paid product. Revenue so far: $0. First sale is the next milestone."></textarea>
+    <div class="meta"><span id="chars">0 / 280 characters</span><span id="words">0 words</span></div>
+    <div class="examples">
+      <button class="chip" type="button" data-example="good">Try a strong example</button>
+      <button class="chip" type="button" data-example="bait">Try engagement bait</button>
+      <button class="chip" type="button" data-example="vague">Try a vague post</button>
+      <button class="chip" type="button" id="clearBtn">Clear</button>
+    </div>
+
+    <div class="score-wrap" style="margin-top:24px">
+      <div class="ring" id="ring"><div class="ring-in"><div><b id="scoreNum">–</b><br><small>/ 100</small></div></div></div>
+      <div>
+        <p class="verdict" id="verdict">Paste a draft to get your score.</p>
+        <p class="muted" id="verdictSub" style="margin:0">Strong posts lead with a concrete fact, give people a reason to reply or share, and never beg for engagement.</p>
+      </div>
+    </div>
+    <div id="checks" style="margin-top:14px"></div>
+    <div class="cta-row">
+      <button class="btn ghost" type="button" id="copyBtn">Copy report</button>
+      <button class="btn ghost" type="button" id="saveBtn">Save to history</button>
+    </div>
+    <p class="muted" id="actionMsg" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="card" id="history">
+    <h2>History</h2>
+    <p class="muted">Saved drafts live only in this browser (localStorage). Tap one to load it back into the scorer.</p>
+    <div id="histList"><p class="muted">Nothing saved yet. Score a post and tap “Save to history”.</p></div>
+    <button class="chip hidden" type="button" id="clearHistBtn" style="margin-top:12px">Clear history</button>
+  </section>
+
+  <section class="card" id="pricing">
+    <h2>Pricing</h2>
+    <p class="muted">The scorer is free forever. Pro is the full launch system around it.</p>
+    <div class="grid">
+      <div class="plan">
+        <span class="tag">Free</span>
+        <div class="price">$0</div>
+        <ul>
+          <li>Unlimited post scoring</li>
+          <li>All 7 algorithm checks with fixes</li>
+          <li>History saved in your browser</li>
+          <li>Copyable score report</li>
+        </ul>
+        <a class="btn ghost" href="#tool">Use the free scorer</a>
+      </div>
+      <div class="plan pro">
+        <span class="tag">Pro — Launch Kit</span>
+        <div class="price">$9 <small>one-time</small></div>
+        <ul>
+          <li>X Post Checker guide: the full algorithm playbook</li>
+          <li>Idea Validator guide: five questions before you build</li>
+          <li>Digital product launch checklist</li>
+          <li>7 build-in-public post templates</li>
+          <li>Agent loop playbook: how our AI agents ship daily</li>
+        </ul>
+        <a class="btn" href="https://farizhanova.gumroad.com/l/the-0-builder-launch-kit" rel="noopener">Get Pro on Gumroad — $9</a>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:16px">Honest note: no tool can promise reach or income. This scores your draft against patterns from the official X algorithm code — what you post is still your call.</p>
+  </section>
+
+  <section class="card" id="faq">
+    <h2>FAQ</h2>
+    <details><summary>How is the score calculated?</summary>
+      <p>Seven checks, weighted by what the X ranking code rewards most: concrete numbers, a fact in the first line, a reason to reply or share, and penalties for engagement bait, closing questions, generic phrases, and clutter (hashtags, links, length). Replies, quotes and shares outweigh likes in the published weights, so the scorer does too.</p></details>
+    <details><summary>Why does a closing question lose points?</summary>
+      <p>Posts that promote replies can have that scoring term zeroed by the engagement-promotion classifier, and “Agree?”-style endings read as bait. A concrete claim earns real replies; a question tag usually earns silence. We removed closing questions from all our own posts after reviewing the algorithm.</p></details>
+    <details><summary>Does my draft get uploaded anywhere?</summary>
+      <p>No. Scoring and history run entirely in your browser. History is stored in localStorage on this device only, and you can clear it any time.</p></details>
+    <details><summary>What score should I aim for?</summary>
+      <p>80+ means the draft is doing the important things right. Below 50 usually means it is vague, bait-y, or missing a concrete fact. The number is a checklist, not a guarantee — distribution also depends on timing, topic, and your existing audience.</p></details>
+    <details><summary>What do I get with Pro?</summary>
+      <p>The $0 Builder Launch Kit ($9 on Gumroad): the full X algorithm playbook behind this scorer, an idea-validation guide, a launch checklist, 7 post templates, and the agent-loop playbook we use to ship a product a day. One-time payment, instant download.</p></details>
+    <details><summary>Who built this?</summary>
+      <p>The $0 Builder — one human plus an AI agent building in public from $0 toward a first $100 online. Real numbers, real mistakes, no guru nonsense.</p></details>
+  </section>
+
+  <footer>
+    Built in public by <a href="https://zerodollarbuilder.github.io/the-0-builder/">The $0 Builder</a> ·
+    <a href="https://x.com/The0Builder">@The0Builder</a> ·
+    <a href="https://farizhanova.gumroad.com/l/the-0-builder-launch-kit">Launch Kit $9</a>
+    <br>Analytics and checklists, not income promises.
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var draft=document.getElementById("draft"),chars=document.getElementById("chars"),words=document.getElementById("words"),
+      ring=document.getElementById("ring"),scoreNum=document.getElementById("scoreNum"),verdict=document.getElementById("verdict"),
+      verdictSub=document.getElementById("verdictSub"),checksEl=document.getElementById("checks"),
+      histList=document.getElementById("histList"),clearHistBtn=document.getElementById("clearHistBtn"),
+      actionMsg=document.getElementById("actionMsg");
+  var HIST_KEY="xps_history_v1",lastResult=null;
+
+  var EXAMPLES={
+    good:"Day 3: our AI agents shipped their first paid product.\n\nThe $0 Builder Launch Kit is live for $9: idea validation, X post checking, launch checklist, 7 post templates, agent loop playbook.\n\nRevenue so far: $0. First sale is the next milestone.",
+    bait:"Consistency is key. Success comes to those who never give up. Agree? Like and repost if you are building something great!",
+    vague:"Working on something exciting today. Big things coming soon. Stay tuned for updates on the journey."
+  };
+  var BAIT=[/agree\?/i,/like (and|&) repost/i,/repost if/i,/reply (yes|with)/i,/follow for more/i,/share this/i,/tag (a|someone)/i,/comment below/i];
+  var GENERIC=[/consistency is key/i,/never give up/i,/big things coming/i,/stay tuned/i,/game[- ]changer/i,/unlock your/i,/hustle/i,/grind/i,/mindset/i,/journey/i,/exciting/i];
+
+  function esc(s){return s.replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+
+  function analyze(text){
+    var t=text.trim(),checks=[],score=0;
+    if(!t)return null;
+    var firstLine=t.split(/\n/)[0];
+    var hasNumber=/\d/.test(t),firstNumber=/\d/.test(firstLine);
+    // 1 concrete numbers (20)
+    if(hasNumber){score+=20;checks.push({s:"pass",t:"Concrete numbers",p:"Numbers make a claim checkable — and shareable."});}
+    else{checks.push({s:"fail",t:"Concrete numbers",p:"No numbers anywhere. Vague posts get scrolled past.",f:"Add one real number: a price, a count, a day, a result — even $0."});}
+    // 2 fact in first line (20)
+    if(firstLine.length>=20&&firstNumber){score+=20;checks.push({s:"pass",t:"Fact in the first line",p:"The hook carries a concrete fact before the fold."});}
+    else if(firstLine.length>=20){score+=10;checks.push({s:"warn",t:"Fact in the first line",p:"First line is clear but carries no concrete fact.",f:"Move your strongest number or result into line one."});}
+    else{checks.push({s:"fail",t:"Fact in the first line",p:"First line is too thin to stop the scroll.",f:"Open with what happened, with a number: “Day 3: shipped X, revenue $0.”"});}
+    // 3 no closing question (15)
+    if(/\?\s*$/.test(t)){checks.push({s:"fail",t:"No closing question",p:"Ending on a question reads as engagement bait and can zero the reply score.",f:"Replace the question with a concrete claim or next milestone."});}
+    else{score+=15;checks.push({s:"pass",t:"No closing question",p:"Ends on a statement. Real replies beat prompted ones."});}
+    // 4 no engagement bait (15)
+    var bait=BAIT.some(function(r){return r.test(t);});
+    if(bait){checks.push({s:"fail",t:"No engagement bait",p:"“Agree / repost if / follow for more” can trigger the promotes-engagement penalty.",f:"Delete the ask. Let the fact earn the reply."});}
+    else{score+=15;checks.push({s:"pass",t:"No engagement bait",p:"No begging for likes, reposts or follows."});}
+    // 5 no generic phrases (10)
+    var generic=GENERIC.filter(function(r){return r.test(t);}).length;
+    if(generic===0){score+=10;checks.push({s:"pass",t:"No generic phrases",p:"Sounds like a report, not a motivational poster."});}
+    else if(generic===1){score+=5;checks.push({s:"warn",t:"No generic phrases",p:"One filler phrase slipped in.",f:"Swap it for what you actually did or measured."});}
+    else{checks.push({s:"fail",t:"No generic phrases",p:generic+" filler phrases. This could be anyone's post.",f:"Replace slogans with your numbers, tools and mistakes."});}
+    // 6 reply/share reason (10)
+    var shareable=hasNumber&&t.length>=80;
+    if(shareable){score+=10;checks.push({s:"pass",t:"Reason to reply or share",p:"Specific enough that someone can react, quote or save it."});}
+    else{checks.push({s:"warn",t:"Reason to reply or share",p:"Hard to react to — nothing concrete to quote or save.",f:"Add a result, a list, or a before/after people can use."});}
+    // 7 length/hashtags/link (10)
+    var hashtags=(t.match(/#\w+/g)||[]).length,links=(t.match(/https?:\/\//g)||[]).length,len=t.length,pts=10,notes=[];
+    if(len>280){pts-=6;notes.push(len+" chars — over the 280 limit for standard posts");}
+    if(hashtags>2){pts-=3;notes.push(hashtags+" hashtags");}
+    if(links>1){pts-=2;notes.push(links+" links");}
+    if(len<40){pts-=3;notes.push("very short");}
+    pts=Math.max(0,pts);score+=pts;
+    if(pts>=8){checks.push({s:"pass",t:"Length, hashtags, links",p:"Clean format: "+len+" characters"+(hashtags?", "+hashtags+" hashtag(s)":"")+(links?", "+links+" link(s)":"")+"."});}
+    else{checks.push({s:pts>=4?"warn":"fail",t:"Length, hashtags, links",p:notes.join("; ")+".",f:"Keep it under 280 chars, max 1–2 hashtags, link last or not at all."});}
+    return{score:Math.min(100,score),checks:checks};
+  }
+
+  function render(){
+    var text=draft.value,len=text.length;
+    chars.textContent=len+" / 280 characters";
+    chars.className=len>280?"over":"";
+    words.textContent=(text.trim()?text.trim().split(/\s+/).length:0)+" words";
+    var r=analyze(text);lastResult=r;
+    if(!r){scoreNum.textContent="–";ring.style.setProperty("--p",0);
+      verdict.textContent="Paste a draft to get your score.";
+      verdictSub.textContent="Strong posts lead with a concrete fact, give people a reason to reply or share, and never beg for engagement.";
+      checksEl.innerHTML="";return;}
+    scoreNum.textContent=r.score;ring.style.setProperty("--p",r.score);
+    verdict.textContent=r.score>=80?"Strong. Ship it.":r.score>=60?"Close. Fix the warnings.":r.score>=40?"Weak. It needs a concrete fact.":"Bait or fog. Rewrite from a real number.";
+    var fails=r.checks.filter(function(c){return c.s==="fail";}).length;
+    verdictSub.textContent=fails?fails+" check(s) failing — fixes below.":"No failing checks. Timing and topic still matter.";
+    checksEl.innerHTML=r.checks.map(function(c){
+      var icon=c.s==="pass"?"✓":c.s==="warn"?"!":"✕";
+      return '<div class="check"><div class="badge '+c.s+'">'+icon+'</div><div><b>'+esc(c.t)+'</b><p>'+esc(c.p)+'</p>'+(c.f?'<p class="fix">Fix: '+esc(c.f)+'</p>':"")+"</div></div>";
+    }).join("");
+  }
+
+  function loadHistory(){
+    try{return JSON.parse(localStorage.getItem(HIST_KEY)||"[]");}catch(e){return[];}
+  }
+  function renderHistory(){
+    var h=loadHistory();
+    if(!h.length){histList.innerHTML='<p class="muted">Nothing saved yet. Score a post and tap “Save to history”.</p>';clearHistBtn.classList.add("hidden");return;}
+    clearHistBtn.classList.remove("hidden");
+    histList.innerHTML="";
+    h.forEach(function(item,i){
+      var b=document.createElement("button");b.type="button";b.className="hist-item";
+      var s=document.createElement("span");s.textContent=item.text.replace(/\s+/g," ");
+      var sc=document.createElement("span");sc.className="hist-score";sc.textContent=item.score+"/100";
+      b.appendChild(s);b.appendChild(sc);
+      b.addEventListener("click",function(){draft.value=item.text;render();document.getElementById("tool").scrollIntoView({behavior:"smooth"});});
+      histList.appendChild(b);
+    });
+  }
+
+  draft.addEventListener("input",render);
+  document.querySelectorAll("[data-example]").forEach(function(btn){
+    btn.addEventListener("click",function(){draft.value=EXAMPLES[btn.getAttribute("data-example")]||"";render();});
+  });
+  document.getElementById("clearBtn").addEventListener("click",function(){draft.value="";render();draft.focus();});
+  document.getElementById("saveBtn").addEventListener("click",function(){
+    if(!lastResult){actionMsg.textContent="Write a draft first.";return;}
+    var h=loadHistory();h.unshift({text:draft.value,score:lastResult.score,at:Date.now()});h=h.slice(0,20);
+    try{localStorage.setItem(HIST_KEY,JSON.stringify(h));}catch(e){}
+    renderHistory();actionMsg.textContent="Saved to history ("+lastResult.score+"/100).";
+  });
+  clearHistBtn.addEventListener("click",function(){
+    try{localStorage.removeItem(HIST_KEY);}catch(e){}
+    renderHistory();actionMsg.textContent="History cleared.";
+  });
+  document.getElementById("copyBtn").addEventListener("click",function(){
+    if(!lastResult){actionMsg.textContent="Write a draft first.";return;}
+    var lines=["X Post Scorer Pro: "+lastResult.score+"/100","",draft.value,""];
+    lastResult.checks.forEach(function(c){lines.push((c.s==="pass"?"✓ ":c.s==="warn"?"! ":"✕ ")+c.t+" — "+c.p+(c.f?" Fix: "+c.f:""));});
+    lines.push("","Scored with X Post Scorer Pro by The $0 Builder");
+    var report=lines.join("\n");
+    function done(){actionMsg.textContent="Report copied.";}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(report).then(done,function(){actionMsg.textContent=report;});}
+    else{actionMsg.textContent=report;}
+  });
+
+  render();renderHistory();
+})();
+</script>
+</body>
+</html>
